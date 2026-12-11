@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<gupdate xmlns='http://www.google.com/update2/response' protocol='2.0'>
+  <!-- Trợ Lý Hồ Sơ VNPT HIS (BVĐK Kiên Giang) -->
+  <app appid='ooacdefnhhboohechjkfoihcofnojijh'>
+    <updatecheck codebase='https://drxuan.io.vn/troly_hoso_1.0.1.crx' version='1.0.1' />
+  </app>
+
+  <!-- Trợ Lý Lâm Sàng VNPT HIS 6-in-1 (BVĐK Kiên Giang) -->
+  <app appid='ogiiombbhpplggiomffnacdafmmallpa'>
+    <updatecheck codebase='https://drxuan.io.vn/troly_lamsang_1.0.3.crx' version='1.0.3' />
+  </app>
+
+  <!-- Trợ Lý Điều Dưỡng VNPT HIS -->
+  <app appid='heccbamonglefoeflndnmhbojmmomclk'>
+    <updatecheck codebase='https://drxuan.io.vn/TroLyDieuDuong_VNPT_HIS.crx' version='1.0.0' />
+  </app>
+</gupdate>
