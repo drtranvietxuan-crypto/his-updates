@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bộ Công Cụ VNPT HIS — BS. Trần Việt Xuân | BVĐK Kiên Giang</title>
-  <meta name="description" content="Cổng tải và cập nhật tự động Bộ 3 Công Cụ Trợ Lý VNPT HIS dành cho bác sĩ và điều dưỡng — BS. Trần Việt Xuân, Khoa Nội tim mạch, BVĐK Kiên Giang.">
+  <meta name="description" content="Cổng tải và cập nhật Bộ 3 Công Cụ Trợ Lý VNPT HIS dành cho bác sĩ và điều dưỡng — BS. Trần Việt Xuân, Khoa Nội tim mạch, BVĐK Kiên Giang.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -25,10 +25,9 @@
       --border: #dbe6f2;
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 10px 30px rgba(11, 99, 206, 0.09);
-      --shadow-lg: 0 16px 40px rgba(11, 99, 206, 0.16);
+      --shadow-lg: 0 16px 40px rgba(11, 99, 206, 0.18);
       --radius-lg: 20px;
       --radius-md: 14px;
-      --radius-sm: 10px;
     }
 
     * {
@@ -76,7 +75,6 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      text-decoration: none;
       color: var(--text);
     }
 
@@ -128,17 +126,17 @@
 
     /* Hero */
     .hero {
-      padding: 48px 0 36px;
+      padding: 46px 0 34px;
     }
 
     .hero-card {
       background: linear-gradient(135deg, #ffffff 0%, #f5faff 60%, #edf9f7 100%);
       border: 1px solid var(--border);
       border-radius: 26px;
-      padding: 42px 44px;
+      padding: 40px 44px;
       box-shadow: var(--shadow-md);
       display: grid;
-      grid-template-columns: 1.35fr 0.95fr;
+      grid-template-columns: 1.32fr 0.98fr;
       gap: 36px;
       align-items: center;
     }
@@ -182,7 +180,7 @@
       gap: 12px;
       padding: 12px 16px;
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid var(--border);
       width: fit-content;
     }
@@ -223,7 +221,7 @@
     }
 
     .download-box-title {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--text);
       margin-bottom: 6px;
@@ -241,12 +239,12 @@
       justify-content: center;
       gap: 10px;
       width: 100%;
-      padding: 16px 22px;
+      padding: 16px 20px;
       border-radius: 14px;
       background: linear-gradient(135deg, var(--primary) 0%, #0952b3 100%);
       color: #ffffff;
       text-decoration: none;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       box-shadow: var(--shadow-lg);
       transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
@@ -262,11 +260,24 @@
       transform: translateY(0);
     }
 
+    .secondary-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .secondary-link:hover {
+      text-decoration: underline;
+    }
+
     .file-meta {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       margin-top: 14px;
       font-size: 12.5px;
       color: var(--text-secondary);
@@ -281,7 +292,7 @@
 
     /* Section */
     .section {
-      padding: 22px 0 34px;
+      padding: 20px 0 34px;
     }
 
     .section-header {
@@ -368,6 +379,20 @@
       border: 1px solid var(--border);
     }
 
+    .folder-pill {
+      display: inline-block;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: #0f766e;
+      background: #f0fdfa;
+      border: 1px solid #ccfbf1;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
     .tool-card h3 {
       font-size: 17px;
       font-weight: 700;
@@ -419,7 +444,6 @@
       border-radius: var(--radius-lg);
       padding: 24px;
       box-shadow: var(--shadow-sm);
-      position: relative;
     }
 
     .step-num {
@@ -462,17 +486,14 @@
       font-weight: 600;
     }
 
-    .purple-tag {
-      display: inline-block;
-      padding: 1px 8px;
-      border-radius: 999px;
-      background: var(--purple-light);
-      color: #6d28d9;
-      font-weight: 700;
-      font-size: 12.5px;
+    .folder-list {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
-    /* Auto update note */
+    /* Update note */
     .update-notice {
       margin-top: 22px;
       background: linear-gradient(90deg, #eff8ff 0%, #ecfdf5 100%);
@@ -514,7 +535,7 @@
     footer {
       margin-top: 28px;
       border-top: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.75);
       padding: 24px 0;
     }
 
@@ -572,7 +593,7 @@
       </div>
       <div class="status-pill">
         <span class="status-dot" aria-hidden="true"></span>
-        Tự động cập nhật từ drxuan.io.vn
+        Load unpacked ổn định &bull; Không bị Chrome khóa
       </div>
     </div>
   </header>
@@ -587,11 +608,11 @@
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
               <path d="m9 12 2 2 4-4"/>
             </svg>
-            Bộ 3 tiện ích mở rộng Google Chrome cho VNPT HIS
+            Bộ 3 tiện ích Google Chrome cho VNPT HIS (Bản Load unpacked)
           </div>
           <h1>Tối ưu hóa thao tác <span>VNPT HIS</span> cho Bác sĩ &amp; Điều dưỡng</h1>
           <p class="hero-desc">
-            Cài đặt một lần duy nhất để đồng bộ trọn bộ 3 tiện ích hỗ trợ hồ sơ bệnh án, tra cứu lâm sàng và công tác điều dưỡng trên hệ thống VNPT HIS — nhanh chóng, an toàn và tự động cập nhật.
+            Tải và giải nén tự động trọn bộ 3 tiện ích hỗ trợ hồ sơ bệnh án, lâm sàng 6-in-1 và điều dưỡng vào thư mục <span class="kbd">C:\VNPT_HIS_Tools\</span> — hoạt động bền bỉ trên Chrome, không lo bị khóa nút gạt.
           </p>
           <div class="author-badge">
             <div class="author-avatar" aria-hidden="true">BS</div>
@@ -603,20 +624,23 @@
         </div>
 
         <div class="download-box">
-          <div class="download-box-title">Trình cài đặt nhanh (Windows + Chrome)</div>
-          <div class="download-box-sub">Đăng ký cùng lúc cả 3 tiện ích chính thức từ máy chủ drxuan.io.vn</div>
-          <a class="btn-download" href="CaiDat_TroLyHIS.bat" download="CaiDat_TroLyHIS.bat">
+          <div class="download-box-title">Cài đặt &amp; Cập nhật nhanh 1-Click</div>
+          <div class="download-box-sub">Tự động tải <strong>VNPT_HIS_Tools.zip</strong>, giải nén vào <strong>C:\VNPT_HIS_Tools\</strong> và mở sẵn thư mục</div>
+          <a class="btn-download" href="CaiDat_CapNhat_HIS.bat" download="CaiDat_CapNhat_HIS.bat">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
               <polyline points="7 10 12 15 17 10"/>
               <line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
-            Tải CaiDat_TroLyHIS.bat
+            Tải CaiDat_CapNhat_HIS.bat
+          </a>
+          <a class="secondary-link" href="VNPT_HIS_Tools.zip" download="VNPT_HIS_Tools.zip">
+            Hoặc tải trực tiếp gói nén VNPT_HIS_Tools.zip
           </a>
           <div class="file-meta">
             <span>Windows 10 / 11</span>
             <span>Google Chrome</span>
-            <span>3 tiện ích tích hợp</span>
+            <span>3 thư mục tiện ích</span>
           </div>
         </div>
       </div>
@@ -625,8 +649,8 @@
     <!-- 3 Extensions -->
     <section class="section">
       <div class="section-header">
-        <h2 class="section-title">Bộ 3 tiện ích trong gói cài đặt</h2>
-        <p class="section-subtitle">Được thiết kế riêng theo quy trình làm việc thực tế tại các khoa lâm sàng trên hệ thống VNPT HIS.</p>
+        <h2 class="section-title">Bộ 3 tiện ích trong gói VNPT_HIS_Tools.zip</h2>
+        <p class="section-subtitle">Được xây dựng theo quy trình chuyên môn thực tế tại các khoa lâm sàng trên hệ thống VNPT HIS.</p>
       </div>
 
       <div class="tools-grid">
@@ -644,6 +668,7 @@
             </div>
             <span class="version-badge">v1.0.1</span>
           </div>
+          <span class="folder-pill">C:\VNPT_HIS_Tools\TroLyHoSo</span>
           <h3>Trợ Lý Hồ Sơ VNPT HIS</h3>
           <p class="tool-summary">Hỗ trợ rà soát, chuẩn hóa và rút ngắn thời gian hoàn thiện hồ sơ bệnh án điện tử.</p>
           <ul class="feature-list">
@@ -653,7 +678,7 @@
             </li>
             <li>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              Hỗ trợ nhập liệu mẫu nhanh, hạn chế sai sót khi thanh toán BHYT
+              Hỗ trợ nhập liệu mẫu nhanh, hạn chế sai sót thanh toán BHYT
             </li>
             <li>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
@@ -674,8 +699,9 @@
             </div>
             <span class="version-badge">v1.0.3</span>
           </div>
+          <span class="folder-pill">C:\VNPT_HIS_Tools\TroLyLamSang_6in1</span>
           <h3>Trợ Lý Lâm Sàng VNPT HIS 6-in-1</h3>
-          <p class="tool-summary">Bộ công cụ tổng hợp 6 tính năng thiết yếu hỗ trợ bác sĩ điều trị trực tiếp trên màn hình HIS.</p>
+          <p class="tool-summary">Bộ công cụ tổng hợp 6 tính năng thiết yếu hỗ trợ bác sĩ điều trị trực tiếp trên HIS.</p>
           <ul class="feature-list">
             <li>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
@@ -683,7 +709,7 @@
             </li>
             <li>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              Hỗ trợ tính toán chỉ số y khoa &amp; tra cứu nhanh ngay trong phiên khám
+              Hỗ trợ tính toán chỉ số y khoa &amp; tra cứu nhanh trong phiên khám
             </li>
             <li>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
@@ -705,12 +731,13 @@
             </div>
             <span class="version-badge">v1.0.0</span>
           </div>
+          <span class="folder-pill">C:\VNPT_HIS_Tools\TroLyDieuDuong</span>
           <h3>Trợ Lý Điều Dưỡng VNPT HIS</h3>
           <p class="tool-summary">Hỗ trợ điều dưỡng thực hiện y lệnh, chăm sóc và theo dõi người bệnh chính xác, đồng bộ.</p>
           <ul class="feature-list">
             <li>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              Hỗ trợ ghi chép phiếu chăm sóc và theo dõi dấu hiệu sinh tồn nhanh
+              Hỗ trợ ghi chép phiếu chăm sóc và dấu hiệu sinh tồn nhanh chóng
             </li>
             <li>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
@@ -728,33 +755,38 @@
     <!-- 3-step Install Guide -->
     <section class="section">
       <div class="section-header">
-        <h2 class="section-title">Hướng dẫn cài đặt nhanh trong 3 bước</h2>
-        <p class="section-subtitle">Chỉ mất chưa đầy 1 phút để hoàn tất cài đặt cả 3 tiện ích trên máy tính Windows.</p>
+        <h2 class="section-title">Hướng dẫn cài đặt Load unpacked trong 3 bước</h2>
+        <p class="section-subtitle">Cài đặt đơn giản, không cần quyền quản trị phức tạp và không bị Chrome khóa tiện ích.</p>
       </div>
 
       <div class="steps-grid">
         <div class="step-card">
           <div class="step-num">1</div>
-          <h3>Tải tệp cài đặt về máy</h3>
+          <h3>Tải &amp; chạy CaiDat_CapNhat_HIS.bat</h3>
           <p>
-            Nhấn nút <strong>Tải CaiDat_TroLyHIS.bat</strong> ở phía trên để lưu tệp về máy tính. Nếu Google Chrome hiển thị cảnh báo tệp <span class="kbd">.bat</span>, hãy bấm <strong>Keep / Giữ lại</strong> để hoàn tất tải xuống.
+            Nhấn nút <strong>Tải CaiDat_CapNhat_HIS.bat</strong> ở phía trên (bấm <strong>Keep / Giữ lại</strong> nếu Chrome cảnh báo). Nhấp đúp chạy tệp để tự động tải gói mới nhất, giải nén vào <span class="kbd">C:\VNPT_HIS_Tools\</span> và mở sẵn thư mục này.
           </p>
         </div>
 
         <div class="step-card">
           <div class="step-num">2</div>
-          <h3>Chạy với quyền quản trị</h3>
+          <h3>Bật Developer mode trên Chrome</h3>
           <p>
-            Mở thư mục <strong>Downloads</strong>, nhấp chuột phải vào tệp <span class="kbd">CaiDat_TroLyHIS.bat</span> vừa tải &rarr; chọn <strong>Run as administrator</strong>. Chờ thông báo đăng ký thành công rồi nhấn phím bất kỳ để đóng.
+            Mở trình duyệt Google Chrome, gõ <span class="kbd">chrome://extensions</span> vào thanh địa chỉ và nhấn <strong>Enter</strong>. Sau đó gạt bật công tắc <strong>Developer mode (Chế độ dành cho nhà phát triển)</strong> ở góc phải trên cùng.
           </p>
         </div>
 
         <div class="step-card">
           <div class="step-num">3</div>
-          <h3>Khởi động lại Chrome &amp; bật tiện ích</h3>
+          <h3>Load unpacked từ C:\VNPT_HIS_Tools\</h3>
           <p>
-            Tắt hoàn toàn tất cả cửa sổ Chrome rồi mở lại &rarr; bấm <strong>Enable extension</strong> ở góc phải trên cùng. Nếu thông báo bị ẩn, hãy truy cập <span class="kbd">chrome://extensions</span> và gạt bật <span class="purple-tag">công tắc màu tím</span> cho cả 3 tiện ích.
+            Nhấn nút <strong>Load unpacked (Tải tiện ích đã giải nén)</strong> ở góc trái trên cùng, tìm đến <span class="kbd">C:\VNPT_HIS_Tools\</span> và lần lượt chọn 3 thư mục con:
           </p>
+          <div class="folder-list">
+            <span class="kbd">TroLyHoSo</span>
+            <span class="kbd">TroLyLamSang_6in1</span>
+            <span class="kbd">TroLyDieuDuong</span>
+          </div>
         </div>
       </div>
 
@@ -767,9 +799,9 @@
           </svg>
         </div>
         <div>
-          <h4>Lưu ý về cập nhật tự động</h4>
+          <h4>Cách cập nhật phiên bản mới cực nhanh</h4>
           <p>
-            Sau khi cài đặt thành công, cả 3 tiện ích sẽ <strong>tự động cập nhật phiên bản mới từ drxuan.io.vn</strong> khi Chrome hoạt động — bạn không cần tải lại hay chạy lại tệp cài đặt.
+            Khi có bản cập nhật mới trên <strong>drxuan.io.vn</strong>, bạn chỉ cần chạy lại tệp <span class="kbd">CaiDat_CapNhat_HIS.bat</span> để ghi đè mã nguồn mới vào <span class="kbd">C:\VNPT_HIS_Tools\</span>, sau đó vào <span class="kbd">chrome://extensions</span> và bấm biểu tượng <strong>Reload (Tải lại)</strong> trên từng tiện ích — không cần gỡ hay cài lại từ đầu.
           </p>
         </div>
       </div>
@@ -782,7 +814,7 @@
         <strong>Bộ Công Cụ VNPT HIS</strong> &mdash; Phát triển bởi <strong>BS. Trần Việt Xuân</strong> (Khoa Nội tim mạch, BVĐK Kiên Giang)
       </div>
       <div>
-        Máy chủ cập nhật: <strong>https://drxuan.io.vn/</strong>
+        Cổng tải chính thức: <strong>https://drxuan.io.vn/</strong>
       </div>
     </div>
   </footer>
