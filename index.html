@@ -691,6 +691,395 @@
       gap: 6px;
     }
 
+    /* Interactive Video Walkthrough Player */
+    .video-guide-wrap {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .video-guide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .video-guide-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .video-live-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 320px;
+      background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      user-select: none;
+    }
+
+    .v-scene {
+      position: absolute;
+      inset: 0;
+      padding: 22px 24px 58px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .v-scene.active {
+      opacity: 1;
+    }
+
+    .v-window {
+      width: 100%;
+      max-width: 760px;
+      height: 100%;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #cbd5e1;
+    }
+
+    .v-winbar {
+      background: #f1f5f9;
+      padding: 8px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .v-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .v-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #cbd5e1;
+    }
+
+    .v-dots span:nth-child(1) { background: #ef4444; }
+    .v-dots span:nth-child(2) { background: #f59e0b; }
+    .v-dots span:nth-child(3) { background: #10b981; }
+
+    .v-addr {
+      flex: 1;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      color: #0f172a;
+    }
+
+    .v-body {
+      flex: 1;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      background: #f8fafc;
+      position: relative;
+    }
+
+    .v-btn-mock {
+      background: linear-gradient(135deg, #0b63ce, #0952b3);
+      color: #ffffff;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      box-shadow: 0 8px 20px rgba(11, 99, 206, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .v-btn-mock.pulse {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 6px rgba(11, 99, 206, 0.25);
+    }
+
+    .v-toast {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .v-keep {
+      background: #0b63ce;
+      color: #ffffff;
+      padding: 4px 11px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .v-ext-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .v-switch {
+      width: 40px;
+      height: 22px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      position: relative;
+      transition: background 0.3s ease;
+    }
+
+    .v-switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.3s ease;
+    }
+
+    .v-switch.on {
+      background: #0b63ce;
+    }
+
+    .v-switch.on::after {
+      transform: translateX(18px);
+    }
+
+    .v-split {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 12px;
+    }
+
+    .v-pane {
+      background: #ffffff;
+      border: 1px solid #dbe6f2;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .v-pane-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #64748b;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 6px;
+    }
+
+    .v-folder {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fef9c3;
+      border: 1px solid #fde047;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #854d0e;
+    }
+
+    .v-ext-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0369a1;
+      opacity: 0.35;
+      transform: translateX(-8px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .v-ext-item.loaded {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .v-reload-btn {
+      background: #ffffff;
+      border: 1px solid #93c5fd;
+      color: #0b63ce;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .v-cursor {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      z-index: 15;
+      pointer-events: none;
+      transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1), top 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s ease;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.35));
+    }
+
+    .v-cursor.click {
+      transform: scale(0.8);
+    }
+
+    .v-caption {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(6px);
+      color: #f8fafc;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .v-controls {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .v-progress-bar {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .v-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.2s linear;
+    }
+
+    .v-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .v-btn-play {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .v-step-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .v-step-pill {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .v-step-pill.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: #93c5fd;
+    }
+
+    .v-time {
+      font-family: Consolas, monospace;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
     /* Update note */
     .update-notice {
       margin-top: 22px;
@@ -1271,6 +1660,134 @@
         </div>
       </div>
 
+      <div class="video-guide-wrap" id="video-huong-dan">
+        <div class="video-guide-head">
+          <div class="video-guide-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b63ce" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="3"/>
+              <polygon points="10 9 16 12 10 15 10 9" fill="#0b63ce"/>
+            </svg>
+            Video mô phỏng trực quan thao tác cài đặt &amp; cập nhật
+          </div>
+          <span class="video-live-pill">Thời lượng: 28 giây</span>
+        </div>
+
+        <div class="video-stage" id="videoStage">
+          <!-- Scene 1: Download & Extract -->
+          <div class="v-scene active" data-scene="0">
+            <div class="v-window">
+              <div class="v-winbar">
+                <div class="v-dots"><span></span><span></span><span></span></div>
+                <div class="v-addr">https://drxuan.io.vn/#huong-dan</div>
+              </div>
+              <div class="v-body">
+                <div class="v-btn-mock" id="vBtnDownload">Tải CaiDat_CapNhat_HIS.bat</div>
+                <div class="v-toast" id="vToastKeep">
+                  <span>Chrome cảnh báo tệp .bat &rarr; bấm</span>
+                  <span class="v-keep">Keep / Giữ lại</span>
+                  <span>rồi nhấp đúp chạy tệp</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scene 2: Open chrome://extensions & Developer mode -->
+          <div class="v-scene" data-scene="1">
+            <div class="v-window">
+              <div class="v-winbar">
+                <div class="v-dots"><span></span><span></span><span></span></div>
+                <div class="v-addr" id="vAddrExt">Tab mới (bấm Ctrl + V để dán chrome://extensions)</div>
+              </div>
+              <div class="v-body" style="justify-content:flex-start;">
+                <div class="v-ext-top">
+                  <span>Extensions (Tiện ích mở rộng)</span>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span>Developer mode</span>
+                    <div class="v-switch" id="vDevSwitch"></div>
+                  </div>
+                </div>
+                <div style="font-size:13px;color:#475569;margin-top:14px;text-align:center;">
+                  Gạt bật công tắc <strong>Developer mode</strong> ở góc phải trên cùng của Chrome / Cốc Cốc.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scene 3: Drag & Drop 3 folders -->
+          <div class="v-scene" data-scene="2">
+            <div class="v-window">
+              <div class="v-winbar">
+                <div class="v-dots"><span></span><span></span><span></span></div>
+                <div class="v-addr">Kéo thả 3 thư mục từ C:\VNPT_HIS_Tools\ sang Chrome</div>
+              </div>
+              <div class="v-body" style="padding:12px;">
+                <div class="v-split">
+                  <div class="v-pane">
+                    <div class="v-pane-title">C:\VNPT_HIS_Tools\</div>
+                    <div class="v-folder">📁 TroLyHoSo</div>
+                    <div class="v-folder">📁 TroLyLamSang_6in1</div>
+                    <div class="v-folder">📁 TroLyDieuDuong</div>
+                  </div>
+                  <div class="v-pane">
+                    <div class="v-pane-title">chrome://extensions</div>
+                    <div class="v-ext-item" id="vExt1"><span>✓ Trợ Lý Hồ Sơ</span><span>Đã bật</span></div>
+                    <div class="v-ext-item" id="vExt2"><span>✓ Trợ Lý Lâm Sàng 6-in-1</span><span>Đã bật</span></div>
+                    <div class="v-ext-item" id="vExt3"><span>✓ Trợ Lý Điều Dưỡng</span><span>Đã bật</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scene 4: Update when NEW -->
+          <div class="v-scene" data-scene="3">
+            <div class="v-window">
+              <div class="v-winbar">
+                <div class="v-dots"><span></span><span></span><span></span></div>
+                <div class="v-addr">Cập nhật nhanh khi thấy chữ NEW</div>
+              </div>
+              <div class="v-body">
+                <div class="v-toast">
+                  <span style="background:#dc2626;color:#fff;padding:2px 7px;border-radius:5px;font-weight:800;font-size:11px;">NEW</span>
+                  <span>Nhấp đúp biểu tượng <strong>Cap nhat VNPT HIS</strong> ngoài Desktop</span>
+                </div>
+                <div class="v-ext-item loaded" style="width:100%;max-width:460px;">
+                  <span>Sau đó vào chrome://extensions bấm nút</span>
+                  <span class="v-reload-btn">↻ Reload</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Animated Pointer -->
+          <svg class="v-cursor" id="vCursor" viewBox="0 0 24 24" style="left:50%;top:50%;">
+            <path d="M5 3l14 9-6 1.5L10 20z" fill="#ffffff" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+
+          <div class="v-caption" id="vCaption">
+            Bước 1: Bấm tải CaiDat_CapNhat_HIS.bat, chọn Keep/Giữ lại và nhấp đúp chạy tệp.
+          </div>
+        </div>
+
+        <div class="v-controls">
+          <div class="v-progress-bar" id="vProgressBar" title="Bấm để tua">
+            <div class="v-progress-fill" id="vProgressFill"></div>
+          </div>
+          <div class="v-bar-row">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button type="button" class="v-btn-play" id="vPlayBtn">⏸ Tạm dừng</button>
+              <span class="v-time" id="vTimeLabel">0:00 / 0:28</span>
+            </div>
+            <div class="v-step-pills" id="vStepPills">
+              <button type="button" class="v-step-pill active" data-goto="0">1. Tải &amp; giải nén</button>
+              <button type="button" class="v-step-pill" data-goto="7">2. Bật Developer mode</button>
+              <button type="button" class="v-step-pill" data-goto="15">3. Kéo thả 3 thư mục</button>
+              <button type="button" class="v-step-pill" data-goto="23">4. Cập nhật khi có NEW</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="update-notice" role="note">
         <div class="update-notice-icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1495,6 +2012,109 @@
           submitBtn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Gửi phản hồi ngay';
         }
       });
+    })();
+  </script>
+  <script>
+    (function () {
+      const DURATION = 28;
+      let elapsed = 0;
+      let playing = true;
+
+      const scenes = document.querySelectorAll('#videoStage .v-scene');
+      const pills = document.querySelectorAll('#vStepPills .v-step-pill');
+      const fill = document.getElementById('vProgressFill');
+      const timeLabel = document.getElementById('vTimeLabel');
+      const playBtn = document.getElementById('vPlayBtn');
+      const progressBar = document.getElementById('vProgressBar');
+      const cursor = document.getElementById('vCursor');
+      const caption = document.getElementById('vCaption');
+
+      const btnDl = document.getElementById('vBtnDownload');
+      const addrExt = document.getElementById('vAddrExt');
+      const devSwitch = document.getElementById('vDevSwitch');
+      const ext1 = document.getElementById('vExt1');
+      const ext2 = document.getElementById('vExt2');
+      const ext3 = document.getElementById('vExt3');
+
+      function fmt(sec) {
+        const s = Math.floor(sec);
+        return '0:' + (s < 10 ? '0' + s : s);
+      }
+
+      function render(t) {
+        fill.style.width = ((t / DURATION) * 100).toFixed(1) + '%';
+        timeLabel.textContent = fmt(t) + ' / 0:' + DURATION;
+
+        let activeIdx = 0;
+        if (t >= 23) activeIdx = 3;
+        else if (t >= 15) activeIdx = 2;
+        else if (t >= 7) activeIdx = 1;
+
+        scenes.forEach((sc, i) => sc.classList.toggle('active', i === activeIdx));
+        pills.forEach((p, i) => p.classList.toggle('active', i === activeIdx));
+
+        if (activeIdx === 0) {
+          caption.textContent = 'Bước 1: Bấm tải CaiDat_CapNhat_HIS.bat, chọn Keep/Giữ lại rồi nhấp đúp chạy tệp.';
+          const clickDl = t >= 2 && t < 3.5;
+          btnDl.classList.toggle('pulse', clickDl);
+          cursor.classList.toggle('click', clickDl || (t >= 4.8 && t < 5.5));
+          if (t < 4) { cursor.style.left = '50%'; cursor.style.top = '45%'; }
+          else { cursor.style.left = '53%'; cursor.style.top = '64%'; }
+        } else if (activeIdx === 1) {
+          caption.textContent = 'Bước 2: Bấm Ctrl+V dán chrome://extensions, Enter rồi gạt bật Developer mode.';
+          const pasted = t >= 9.5;
+          addrExt.textContent = pasted ? 'chrome://extensions' : 'Tab mới (bấm Ctrl + V để dán chrome://extensions)';
+          const switched = t >= 12.2;
+          devSwitch.classList.toggle('on', switched);
+          cursor.classList.toggle('click', (t >= 11.8 && t < 12.5));
+          if (!pasted) { cursor.style.left = '42%'; cursor.style.top = '20%'; }
+          else { cursor.style.left = '76%'; cursor.style.top = '34%'; }
+        } else if (activeIdx === 2) {
+          caption.textContent = 'Bước 3: Kéo thả lần lượt 3 thư mục từ C:\\VNPT_HIS_Tools\\ vào Chrome.';
+          ext1.classList.toggle('loaded', t >= 17);
+          ext2.classList.toggle('loaded', t >= 19);
+          ext3.classList.toggle('loaded', t >= 21);
+          cursor.classList.remove('click');
+          if (t < 17.5) { cursor.style.left = '28%'; cursor.style.top = '45%'; }
+          else if (t < 19.5) { cursor.style.left = '66%'; cursor.style.top = '54%'; }
+          else { cursor.style.left = '66%'; cursor.style.top = '68%'; }
+        } else {
+          caption.textContent = 'Cập nhật: Thấy chữ NEW -> chạy lại "Cap nhat VNPT HIS" ngoài Desktop -> bấm Reload.';
+          cursor.style.left = '68%';
+          cursor.style.top = '61%';
+          cursor.classList.toggle('click', t >= 25.5 && t < 26.3);
+        }
+      }
+
+      setInterval(() => {
+        if (!playing) return;
+        elapsed += 0.2;
+        if (elapsed >= DURATION) elapsed = 0;
+        render(elapsed);
+      }, 200);
+
+      playBtn.addEventListener('click', () => {
+        playing = !playing;
+        playBtn.textContent = playing ? '⏸ Tạm dừng' : '▶ Phát tiếp';
+      });
+
+      pills.forEach((p) => {
+        p.addEventListener('click', () => {
+          elapsed = Number(p.dataset.goto) || 0;
+          playing = true;
+          playBtn.textContent = '⏸ Tạm dừng';
+          render(elapsed);
+        });
+      });
+
+      progressBar.addEventListener('click', (e) => {
+        const rect = progressBar.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        elapsed = ratio * DURATION;
+        render(elapsed);
+      });
+
+      render(0);
     })();
   </script>
 </body>
