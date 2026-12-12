@@ -23,6 +23,10 @@
       --text: #0f172a;
       --text-secondary: #475569;
       --border: #dbe6f2;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-accent: #d97706;
+      --warn-text: #78350f;
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 10px 30px rgba(11, 99, 206, 0.09);
       --shadow-lg: 0 16px 40px rgba(11, 99, 206, 0.18);
@@ -531,6 +535,267 @@
       color: #334155;
     }
 
+    /* Clinical Disclaimer */
+    .safety-banner {
+      margin: 0 0 10px;
+      background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid var(--warn-border);
+      border-left: 6px solid var(--warn-accent);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .safety-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--warn-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(217, 119, 6, 0.25);
+    }
+
+    .safety-banner h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+
+    .safety-banner p {
+      font-size: 14px;
+      color: var(--warn-text);
+      line-height: 1.6;
+    }
+
+    /* Feedback Section */
+    .feedback-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 0.9fr 1.3fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .feedback-info h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .feedback-info p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      line-height: 1.65;
+    }
+
+    .feedback-tips {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .feedback-tips li {
+      font-size: 13.5px;
+      color: #334155;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .feedback-tips li svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--primary);
+    }
+
+    .feedback-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(11, 99, 206, 0.12);
+    }
+
+    textarea.form-control {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .star-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .star-btn {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      font-size: 19px;
+      color: #cbd5e1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, color 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .star-btn.active {
+      color: #f59e0b;
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+
+    .star-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .star-label {
+      margin-left: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary) 0%, #0952b3 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(11, 99, 206, 0.22);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .form-status {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .form-status.success {
+      display: block;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+    }
+
+    .form-status.error {
+      display: block;
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+    }
+
     /* Footer */
     footer {
       margin-top: 28px;
@@ -555,12 +820,14 @@
 
     /* Responsive */
     @media (max-width: 920px) {
-      .hero-card {
+      .hero-card,
+      .feedback-card {
         grid-template-columns: 1fr;
         padding: 30px 24px;
       }
       .tools-grid,
-      .steps-grid {
+      .steps-grid,
+      .form-row {
         grid-template-columns: 1fr;
       }
       .hero h1 {
@@ -593,7 +860,7 @@
       </div>
       <div class="status-pill">
         <span class="status-dot" aria-hidden="true"></span>
-        Load unpacked ổn định &bull; Không bị Chrome khóa
+        Công cụ hỗ trợ VNPT HIS
       </div>
     </div>
   </header>
@@ -608,11 +875,11 @@
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
               <path d="m9 12 2 2 4-4"/>
             </svg>
-            Bộ 3 tiện ích Google Chrome cho VNPT HIS (Bản Load unpacked)
+            Bộ 3 tiện ích hỗ trợ Google Chrome cho VNPT HIS
           </div>
           <h1>Tối ưu hóa thao tác <span>VNPT HIS</span> cho Bác sĩ &amp; Điều dưỡng</h1>
           <p class="hero-desc">
-            Tải và giải nén tự động trọn bộ 3 tiện ích hỗ trợ hồ sơ bệnh án, lâm sàng 6-in-1 và điều dưỡng vào thư mục <span class="kbd">C:\VNPT_HIS_Tools\</span> — hoạt động bền bỉ trên Chrome, không lo bị khóa nút gạt.
+            Tải và giải nén tự động trọn bộ 3 tiện ích hỗ trợ hồ sơ bệnh án, lâm sàng 6-in-1 và điều dưỡng vào thư mục <span class="kbd">C:\VNPT_HIS_Tools\</span>.
           </p>
           <div class="author-badge">
             <div class="author-avatar" aria-hidden="true">BS</div>
@@ -640,6 +907,23 @@
             <span>3 thư mục tiện ích</span>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Clinical Safety Disclaimer -->
+    <section class="safety-banner" role="alert">
+      <div class="safety-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+      <div>
+        <h3>Lưu ý quan trọng: Đây chỉ là công cụ hỗ trợ — Mọi thông tin phải được kiểm tra lại</h3>
+        <p>
+          Các tiện ích trong bộ công cụ chỉ đóng vai trò <strong>hỗ trợ thao tác nhập liệu và tra cứu nhanh</strong> trên hệ thống VNPT HIS, <strong>không thay thế</strong> đánh giá hay quyết định chuyên môn của nhân viên y tế. Bác sĩ và Điều dưỡng <strong>bắt buộc phải kiểm tra, đối chiếu kỹ lại toàn bộ nội dung</strong> (chẩn đoán, y lệnh, liều dùng, thông tin hành chính và hồ sơ bệnh án) trước khi lưu, ký số hoặc ban hành.
+        </p>
       </div>
     </section>
 
@@ -753,7 +1037,7 @@
     <section class="section">
       <div class="section-header">
         <h2 class="section-title">Hướng dẫn cài đặt Load unpacked trong 3 bước</h2>
-        <p class="section-subtitle">Cài đặt đơn giản, không cần quyền quản trị phức tạp và không bị Chrome khóa tiện ích.</p>
+        <p class="section-subtitle">Cài đặt nhanh chóng chỉ trong vài thao tác cơ bản trên máy tính Windows.</p>
       </div>
 
       <div class="steps-grid">
@@ -803,6 +1087,97 @@
         </div>
       </div>
     </section>
+
+    <!-- Feedback & Bug Report -->
+    <section class="section" id="phan-hoi">
+      <div class="section-header">
+        <h2 class="section-title">Đánh giá &amp; Phản hồi lỗi sử dụng</h2>
+        <p class="section-subtitle">Mọi ý kiến đóng góp và báo lỗi thực tế từ anh/chị em đồng nghiệp sẽ giúp bộ công cụ ngày càng chính xác và hoàn thiện hơn.</p>
+      </div>
+
+      <div class="feedback-card">
+        <div class="feedback-info">
+          <h3>Gửi góp ý hoặc báo lỗi trực tiếp</h3>
+          <p>
+            Nếu trong quá trình sử dụng trên VNPT HIS anh/chị gặp tình huống điền thiếu trường, sai định dạng, nút bấm chưa hoạt động hoặc có ý tưởng tính năng mới, vui lòng để lại lời nhắn tại đây.
+          </p>
+          <ul class="feedback-tips">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              Ghi rõ <strong>tên tiện ích</strong> và <strong>màn hình VNPT HIS</strong> đang thao tác khi gặp lỗi.
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <strong>Không nhập thông tin cá nhân nhạy cảm</strong> (tên, CCCD, SĐT của người bệnh) vào nội dung phản hồi.
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              Phản hồi sẽ được gửi thẳng về hộp thư của <strong>BS. Trần Việt Xuân</strong> để kiểm tra và cập nhật ở bản kế tiếp.
+            </li>
+          </ul>
+        </div>
+
+        <form class="feedback-form" id="feedbackForm">
+          <div class="form-group">
+            <label>Đánh giá mức độ hài lòng</label>
+            <div class="star-rating" id="starRating" role="radiogroup" aria-label="Đánh giá sao">
+              <button type="button" class="star-btn active" data-value="1" aria-label="1 sao">&#9733;</button>
+              <button type="button" class="star-btn active" data-value="2" aria-label="2 sao">&#9733;</button>
+              <button type="button" class="star-btn active" data-value="3" aria-label="3 sao">&#9733;</button>
+              <button type="button" class="star-btn active" data-value="4" aria-label="4 sao">&#9733;</button>
+              <button type="button" class="star-btn active" data-value="5" aria-label="5 sao">&#9733;</button>
+              <span class="star-label" id="starLabel">5/5 - Rất hữu ích</span>
+            </div>
+            <input type="hidden" name="rating" id="ratingInput" value="5">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="toolSelect">Tiện ích liên quan</label>
+              <select class="form-control" id="toolSelect" name="tool">
+                <option value="Trợ Lý Hồ Sơ (v1.0.2)">Trợ Lý Hồ Sơ (v1.0.2)</option>
+                <option value="Trợ Lý Lâm Sàng 6-in-1 (v1.0.4)">Trợ Lý Lâm Sàng 6-in-1 (v1.0.4)</option>
+                <option value="Trợ Lý Điều Dưỡng (v1.0.1)">Trợ Lý Điều Dưỡng (v1.0.1)</option>
+                <option value="Cả 3 tiện ích / Chung">Cả 3 tiện ích / Chung</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="typeSelect">Loại phản hồi</label>
+              <select class="form-control" id="typeSelect" name="type">
+                <option value="Báo lỗi / Sự cố">Báo lỗi / Sự cố</option>
+                <option value="Đề xuất tính năng mới">Đề xuất tính năng mới</option>
+                <option value="Đánh giá trải nghiệm">Đánh giá trải nghiệm</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="senderInput">Họ tên / Khoa phòng (không bắt buộc)</label>
+            <input class="form-control" type="text" id="senderInput" name="sender" placeholder="VD: BS. Minh - Khoa Nội tổng hợp">
+          </div>
+
+          <div class="form-group">
+            <label for="messageInput">Nội dung phản hồi / Mô tả lỗi <span style="color:#dc2626">*</span></label>
+            <textarea class="form-control" id="messageInput" name="message" required placeholder="Mô tả ngắn gọn lỗi gặp phải, thao tác trên màn hình nào hoặc góp ý cải tiến..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-submit" id="submitBtn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+              Gửi phản hồi ngay
+            </button>
+            <button type="button" class="btn-secondary" id="copyBtn">
+              Sao chép nội dung (gửi Zalo)
+            </button>
+          </div>
+
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -815,5 +1190,112 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      const starLabels = {
+        1: '1/5 - Gặp nhiều lỗi',
+        2: '2/5 - Cần cải thiện',
+        3: '3/5 - Bình thường',
+        4: '4/5 - Hài lòng',
+        5: '5/5 - Rất hữu ích'
+      };
+      const stars = document.querySelectorAll('#starRating .star-btn');
+      const ratingInput = document.getElementById('ratingInput');
+      const starLabel = document.getElementById('starLabel');
+      const form = document.getElementById('feedbackForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const copyBtn = document.getElementById('copyBtn');
+      const statusBox = document.getElementById('formStatus');
+
+      function setRating(val) {
+        ratingInput.value = val;
+        starLabel.textContent = starLabels[val] || '';
+        stars.forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.value) <= val);
+        });
+      }
+
+      stars.forEach((btn) => {
+        btn.addEventListener('click', () => setRating(Number(btn.dataset.value)));
+      });
+
+      function buildSummaryText() {
+        const rating = ratingInput.value;
+        const tool = document.getElementById('toolSelect').value;
+        const type = document.getElementById('typeSelect').value;
+        const sender = document.getElementById('senderInput').value.trim() || 'Ẩn danh';
+        const message = document.getElementById('messageInput').value.trim();
+        return `[VNPT HIS Feedback]\n- Đánh giá: ${rating}/5 sao\n- Tiện ích: ${tool}\n- Loại: ${type}\n- Người gửi: ${sender}\n- Nội dung: ${message}`;
+      }
+
+      copyBtn.addEventListener('click', async () => {
+        const msg = document.getElementById('messageInput').value.trim();
+        if (!msg) {
+          statusBox.className = 'form-status error';
+          statusBox.textContent = 'Vui lòng nhập nội dung phản hồi trước khi sao chép.';
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(buildSummaryText());
+          statusBox.className = 'form-status success';
+          statusBox.textContent = 'Đã sao chép nội dung phản hồi vào bộ nhớ tạm — anh/chị có thể dán gửi trực tiếp qua Zalo cho BS. Xuân.';
+        } catch {
+          statusBox.className = 'form-status error';
+          statusBox.textContent = 'Trình duyệt không cho phép sao chép tự động, anh/chị vui lòng bôi đen và copy thủ công.';
+        }
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const message = document.getElementById('messageInput').value.trim();
+        if (!message) return;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Đang gửi...';
+        statusBox.className = 'form-status';
+        statusBox.textContent = '';
+
+        const payload = {
+          _subject: `[VNPT HIS] ${document.getElementById('typeSelect').value} - ${document.getElementById('toolSelect').value}`,
+          _template: 'table',
+          Danh_gia: `${ratingInput.value}/5 sao`,
+          Tien_ich: document.getElementById('toolSelect').value,
+          Loai_phan_hoi: document.getElementById('typeSelect').value,
+          Nguoi_gui: document.getElementById('senderInput').value.trim() || 'Ẩn danh',
+          Noi_dung: message
+        };
+
+        try {
+          const res = await fetch('https://formsubmit.co/ajax/drtranvietxuan@gmail.com', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (data.success === 'true' || data.success === true) {
+            statusBox.className = 'form-status success';
+            statusBox.textContent = 'Cảm ơn anh/chị! Phản hồi đã được gửi thành công tới BS. Trần Việt Xuân.';
+            form.reset();
+            setRating(5);
+          } else {
+            throw new Error(data.message || 'Không gửi được');
+          }
+        } catch (err) {
+          const mailSubject = encodeURIComponent(payload._subject);
+          const mailBody = encodeURIComponent(buildSummaryText());
+          statusBox.className = 'form-status error';
+          statusBox.innerHTML = 'Không thể gửi trực tiếp (có thể do mạng nội bộ chặn kết nối ngoài). Anh/chị vui lòng bấm nút <strong>Sao chép nội dung (gửi Zalo)</strong> hoặc <a href="mailto:drtranvietxuan@gmail.com?subject=' + mailSubject + '&body=' + mailBody + '" style="color:#991b1b;font-weight:700;text-decoration:underline;">gửi qua Email</a>.';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Gửi phản hồi ngay';
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
