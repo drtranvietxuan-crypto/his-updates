@@ -11,8 +11,8 @@
       "note": "Tích hợp tự động báo phiên bản mới và tối ưu các module lâm sàng"
     },
     "TroLyDieuDuong": {
-      "version": "1.0.1",
-      "note": "Tích hợp tự động báo phiên bản mới và cập nhật công cụ điều dưỡng"
+      "version": "1.0.2",
+      "note": "Hoàn thiện Pha 2 cấp giường tự động (Tim mạch + Nội Thần kinh), gợi ý giường trống, ghép đối xứng, hủy/đổi giường trùng 1-click và bộ lọc Chưa chọn"
     }
   }
 }
