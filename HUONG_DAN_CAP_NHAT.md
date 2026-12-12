@@ -48,10 +48,10 @@ Tài liệu này mô tả quy trình chuẩn bắt buộc mỗi khi phát hành 
    *(Ghi đè trực tiếp lên tệp cũ cùng tên — giữ nguyên tên tệp `pkg_kg2026_x9a7b.zip` để tệp cài đặt `CaiDat_CapNhat_HIS.bat` không bị đứt liên kết).*
 2. Xóa sạch thư mục tạm `C:\Temp\VNPT_HIS_Build\` sau khi nén thành công.
 
-### Bước 4: Cập nhật số phiên bản hiển thị trên `index.html`
+### Bước 4: Cập nhật số phiên bản hiển thị trên `index.html` và `version.json`
 1. Đọc giá trị `"version"` mới nhất từ 3 tệp `manifest.json` của 3 tiện ích.
-2. Cập nhật lại đúng các nhãn phiên bản (`vX.Y.Z`) hiển thị trên giao diện `D:\his-updates\index.html`.
-3. **Lưu ý bảo mật giao diện:** Tuyệt đối **không** hiển thị đường link tải trực tiếp hoặc làm lộ tên tệp `.zip` trên `index.html` (chỉ giữ nút tải `CaiDat_CapNhat_HIS.bat`).
+2. Cập nhật lại đúng các nhãn phiên bản (`vX.Y.Z`) hiển thị trên giao diện `D:\his-updates\index.html` và trong `D:\his-updates\version.json` (cập nhật `updatedAt`, `version` và `note` của từng tool để extension trên máy người dùng tự động hiện badge `NEW` báo cập nhật).
+3. **Lưu ý bảo mật giao diện:** Tuyệt đối **không** hiển thị đường link tải trực tiếp hoặc làm lộ tên tệp `.zip` trên `index.html` hoặc `version.json` (chỉ giữ nút tải `CaiDat_CapNhat_HIS.bat`).
 
 ### Bước 5: Commit & đẩy bản cập nhật lên GitHub (`main`)
 Chạy lần lượt các lệnh sau tại thư mục `D:\his-updates`:

@@ -1,0 +1,18 @@
+{
+  "updatedAt": "2026-12-12",
+  "portalUrl": "https://drxuan.io.vn/",
+  "tools": {
+    "TroLyHoSo": {
+      "version": "1.0.2",
+      "note": "Tích hợp tự động báo phiên bản mới và tối ưu xử lý hồ sơ"
+    },
+    "TroLyLamSang_6in1": {
+      "version": "1.0.4",
+      "note": "Tích hợp tự động báo phiên bản mới và tối ưu các module lâm sàng"
+    },
+    "TroLyDieuDuong": {
+      "version": "1.0.1",
+      "note": "Tích hợp tự động báo phiên bản mới và cập nhật công cụ điều dưỡng"
+    }
+  }
+}
