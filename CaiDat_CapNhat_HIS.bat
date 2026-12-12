@@ -44,8 +44,17 @@ if /i not "%~f0"=="%TARGET_DIR%\CaiDat_CapNhat_HIS.bat" (
 
 powershell -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; try { Invoke-WebRequest -Uri '%ICON_URL%' -OutFile '%TARGET_DIR%\his_icon.ico' -UseBasicParsing } catch {}; $ws = New-Object -ComObject WScript.Shell; $lnk = $ws.CreateShortcut([Environment]::GetFolderPath('Desktop') + '\Cap nhat VNPT HIS.lnk'); $lnk.TargetPath = '%TARGET_DIR%\CaiDat_CapNhat_HIS.bat'; $lnk.WorkingDirectory = '%TARGET_DIR%'; if (Test-Path '%TARGET_DIR%\his_icon.ico') { $lnk.IconLocation = '%TARGET_DIR%\his_icon.ico,0' }; $lnk.Description = 'Cai dat va cap nhat nhanh Bo Cong Cu VNPT HIS'; $lnk.Save()"
 
-echo [4/4] Mo san chrome://extensions va thu muc %TARGET_DIR%...
-start "" chrome "chrome://extensions" >nul 2>&1
+echo [4/4] Mo trinh duyet, copy san "chrome://extensions" va mo thu muc %TARGET_DIR%...
+powershell -NoProfile -Command "Set-Clipboard 'chrome://extensions'" >nul 2>&1
+if exist "%ProgramFiles%\Google\Chrome\Application\chrome.exe" (
+    start "" "%ProgramFiles%\Google\Chrome\Application\chrome.exe"
+) else if exist "%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe" (
+    start "" "%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe"
+) else if exist "%LocalAppData%\CocCoc\Browser\Application\browser.exe" (
+    start "" "%LocalAppData%\CocCoc\Browser\Application\browser.exe"
+) else (
+    start "" chrome >nul 2>&1
+)
 explorer "%TARGET_DIR%"
 
 echo.
@@ -56,8 +65,10 @@ echo     - TroLyLamSang_6in1
 echo     - TroLyDieuDuong
 echo   Da tao bieu tuong "Cap nhat VNPT HIS" ngoai Desktop!
 echo.
-echo   * Cai lan dau: Bat "Developer mode" tren Chrome -> keo tha lan luot
-echo     3 thu muc tren vao cua so chrome://extensions (hoac Load unpacked).
-echo   * Cap nhat: Bam nut Reload (tai lai) tren trang chrome://extensions.
+echo   * Da copy san "chrome://extensions" vao bo nho tam:
+echo     -> Tren Chrome, bam Ctrl+L (hoac bam vao thanh dia chi),
+echo        roi bam Ctrl+V va Enter de mo trang tien ich!
+echo   * Cai lan dau: Bat "Developer mode" -> keo tha 3 thu muc vao.
+echo   * Cap nhat: Bam nut Reload (tai lai) tren trang tien ich.
 echo ====================================================================
 pause
