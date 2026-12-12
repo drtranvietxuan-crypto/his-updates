@@ -242,51 +242,98 @@
       color: var(--text-secondary);
     }
 
-    .hero-right {
+    .hero-actions {
       display: flex;
-      flex-direction: column;
-      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--primary) 0%, #0952b3 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .btn-hero-cta:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
     }
 
     .hero-visual {
-      border-radius: 18px;
+      border-radius: 20px;
       overflow: hidden;
       border: 1px solid #d4e3f5;
       background: #f5faff;
       box-shadow: var(--shadow-sm);
-      padding: 8px;
+      padding: 10px;
     }
 
     .hero-visual img {
       display: block;
       width: 100%;
       height: auto;
-      max-height: 210px;
+      max-height: 280px;
       object-fit: contain;
-      border-radius: 12px;
+      border-radius: 14px;
     }
 
-    /* Download Box */
+    /* Download Box inside Install Guide */
     .download-box {
-      background: #ffffff;
+      background: linear-gradient(135deg, #ffffff 0%, #f5faff 100%);
       border: 1.5px solid #cfe0f5;
       border-radius: 20px;
-      padding: 22px 24px;
+      padding: 24px 28px;
       box-shadow: var(--shadow-sm);
-      text-align: center;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .download-box-info {
+      flex: 1;
+      min-width: 260px;
     }
 
     .download-box-title {
-      font-size: 15.5px;
-      font-weight: 700;
+      font-size: 17px;
+      font-weight: 800;
       color: var(--text);
       margin-bottom: 5px;
     }
 
     .download-box-sub {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--text-secondary);
-      margin-bottom: 16px;
+      margin-bottom: 12px;
+    }
+
+    .download-box-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      min-width: 270px;
+    }
+
+    .file-meta {
+      display: flex;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
     }
 
     .btn-download {
@@ -1009,36 +1056,27 @@
           <p class="hero-desc">
             Tải và giải nén tự động trọn bộ 3 tiện ích hỗ trợ hồ sơ bệnh án, lâm sàng 6-in-1 và điều dưỡng vào thư mục <span class="kbd">C:\VNPT_HIS_Tools\</span>. Tiện ích tự động báo hiệu <span class="badge-new">NEW</span> khi có bản cập nhật mới.
           </p>
-          <div class="author-badge">
-            <div class="author-avatar" aria-hidden="true">BS</div>
-            <div>
-              <div class="author-name">BS. Trần Việt Xuân</div>
-              <div class="author-dept">Khoa Nội tim mạch</div>
+          <div class="hero-actions">
+            <div class="author-badge">
+              <div class="author-avatar" aria-hidden="true">BS</div>
+              <div>
+                <div class="author-name">BS. Trần Việt Xuân</div>
+                <div class="author-dept">Khoa Nội tim mạch</div>
+              </div>
             </div>
-          </div>
-        </div>
-
-        <div class="hero-right">
-          <div class="hero-visual">
-            <img src="assets/his-suite-hero.jpg" alt="Minh họa Bộ công cụ hỗ trợ VNPT HIS">
-          </div>
-          <div class="download-box">
-            <div class="download-box-title">Cài đặt &amp; Cập nhật nhanh 1-Click</div>
-            <div class="download-box-sub">Tự động tải gói mới nhất, giải nén vào <strong>C:\VNPT_HIS_Tools\</strong> và mở sẵn Chrome + thư mục cài đặt</div>
-            <a class="btn-download" href="CaiDat_CapNhat_HIS.bat" download="CaiDat_CapNhat_HIS.bat">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <a class="btn-hero-cta" href="#huong-dan">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                 <polyline points="7 10 12 15 17 10"/>
                 <line x1="12" y1="15" x2="12" y2="3"/>
               </svg>
-              Tải CaiDat_CapNhat_HIS.bat
+              Tải &amp; Cài đặt ngay
             </a>
-            <div class="file-meta">
-              <span>Windows 10 / 11</span>
-              <span>Google Chrome</span>
-              <span>3 tiện ích tích hợp</span>
-            </div>
           </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="assets/his-suite-hero.jpg" alt="Minh họa Bộ công cụ hỗ trợ VNPT HIS">
         </div>
       </div>
     </section>
@@ -1154,8 +1192,32 @@
     <!-- 3-step Install Guide -->
     <section class="section" id="huong-dan">
       <div class="section-header">
-        <h2 class="section-title">Hướng dẫn cài đặt nhanh trong 3 bước</h2>
-        <p class="section-subtitle">Cài đặt đơn giản chỉ trong 30 giây trên trình duyệt Google Chrome.</p>
+        <h2 class="section-title">Tải xuống &amp; Hướng dẫn cài đặt trong 3 bước</h2>
+        <p class="section-subtitle">Cài đặt đơn giản chỉ trong 30 giây trên Google Chrome, Cốc Cốc hoặc Microsoft Edge.</p>
+      </div>
+
+      <div class="download-box">
+        <div class="download-box-info">
+          <div class="download-box-title">Cài đặt &amp; Cập nhật nhanh 1-Click</div>
+          <div class="download-box-sub">
+            Tự động tải gói mới nhất, giải nén vào <strong>C:\VNPT_HIS_Tools\</strong>, tạo biểu tượng <strong>Cap nhat VNPT HIS</strong> ngoài Desktop và mở sẵn cửa sổ cài đặt.
+          </div>
+          <div class="file-meta">
+            <span>Windows 10 / 11</span>
+            <span>Chrome / Cốc Cốc / Edge</span>
+            <span>Tải 1 lần dùng cho mọi bản cập nhật</span>
+          </div>
+        </div>
+        <div class="download-box-cta">
+          <a class="btn-download" href="CaiDat_CapNhat_HIS.bat" download="CaiDat_CapNhat_HIS.bat">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Tải CaiDat_CapNhat_HIS.bat
+          </a>
+        </div>
       </div>
 
       <div class="steps-grid">
@@ -1165,7 +1227,7 @@
             <h3>Tải &amp; chạy tệp cài đặt</h3>
           </div>
           <p>
-            Bấm nút <strong>Tải CaiDat_CapNhat_HIS.bat</strong> ở phía trên (nếu Chrome hỏi, chọn <strong>Keep / Giữ lại</strong>). Nhấp đúp chạy tệp để tự giải nén vào <span class="kbd">C:\VNPT_HIS_Tools\</span> và mở sẵn Chrome.
+            Bấm nút <strong>Tải CaiDat_CapNhat_HIS.bat</strong> ngay phía trên (nếu trình duyệt hỏi, chọn <strong>Keep / Giữ lại</strong>). Nhấp đúp chạy tệp để tự giải nén vào <span class="kbd">C:\VNPT_HIS_Tools\</span> và tạo biểu tượng ngoài Desktop.
           </p>
           <div class="step-visual">
             <div class="mini-ui">
