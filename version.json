@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-13",
   "portalUrl": "https://drxuan.io.vn/",
   "tools": {
     "TroLyHoSo": {
@@ -11,8 +11,8 @@
       "note": "Tích hợp tự động báo phiên bản mới và tối ưu các module lâm sàng"
     },
     "TroLyDieuDuong": {
-      "version": "1.0.3",
-      "note": "Hỗ trợ đa tên miền VNPT HIS (*.vnpthis.vn), cập nhật cơ số giường chuẩn 3 trại Tim mạch, tự động quét nền 2 mốc (sau đăng nhập & sau thực thi Pha 2) và tối ưu chịu lag HIS"
+      "version": "1.0.4",
+      "note": "Hiển thị tài khoản HIS đang đăng nhập + cảnh báo quy định chỉ Điều dưỡng đánh ngày giường, thêm nút Hủy ca của tôi hàng loạt an toàn 4 lớp (lọc đúng Người tạo)"
     }
   }
 }
