@@ -11,8 +11,8 @@
       "note": "Tích hợp tự động báo phiên bản mới và tối ưu các module lâm sàng"
     },
     "TroLyDieuDuong": {
-      "version": "1.0.4",
-      "note": "Hiển thị tài khoản HIS đang đăng nhập + cảnh báo quy định chỉ Điều dưỡng đánh ngày giường, thêm nút Hủy ca của tôi hàng loạt an toàn 4 lớp (lọc đúng Người tạo)"
+      "version": "1.0.5",
+      "note": "Trừ dòng Dịch vụ khỏi tính ngày giường BHYT & báo thiếu BHYT, ẩn nút ghép đôi khi chưa vượt cơ số, lọc tìm BN chuẩn qua Main World, tự bấm Xem làm mới HIS sau khi chạy và tách 2 hàng Đối chiếu/Theo dõi trực quan"
     }
   }
 }
