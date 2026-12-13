@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-14",
   "portalUrl": "https://drxuan.io.vn/",
   "tools": {
     "TroLyHoSo": {
@@ -11,8 +11,8 @@
       "note": "Tích hợp tự động báo phiên bản mới và tối ưu các module lâm sàng"
     },
     "TroLyDieuDuong": {
-      "version": "1.0.6",
-      "note": "Hỗ trợ full giường kế hoạch: gợi ý ghép H 50% từ số cao xuống và tự động cập nhật đồng thời cả BN cũ (Cập nhật Nằm cùng giường 50%) lẫn BN mới; chuẩn hóa đếm đầu BN đã ghép 50% và làm sạch cảnh báo Thu phí"
+      "version": "1.0.7",
+      "note": "Áp dụng quy tắc ghép ca chuyển khoa đã đánh 0.5 ngày (TOPUP_05 không tick nằm cùng giường để tròn 1.0, tránh hụt 0.25) khi ghép vào giường H đơn; bổ sung cảnh báo QUARTER_BED_LOSS nếu lỡ tick ghép gây 0.25 và khóa an toàn chống nhảy 1.5 ngày"
     }
   }
 }
