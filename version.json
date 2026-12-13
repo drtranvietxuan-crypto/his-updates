@@ -11,8 +11,8 @@
       "note": "Tích hợp tự động báo phiên bản mới và tối ưu các module lâm sàng"
     },
     "TroLyDieuDuong": {
-      "version": "1.0.5",
-      "note": "Trừ dòng Dịch vụ khỏi tính ngày giường BHYT & báo thiếu BHYT, ẩn nút ghép đôi khi chưa vượt cơ số, lọc tìm BN chuẩn qua Main World, tự bấm Xem làm mới HIS sau khi chạy và tách 2 hàng Đối chiếu/Theo dõi trực quan"
+      "version": "1.0.6",
+      "note": "Hỗ trợ full giường kế hoạch: gợi ý ghép H 50% từ số cao xuống và tự động cập nhật đồng thời cả BN cũ (Cập nhật Nằm cùng giường 50%) lẫn BN mới; chuẩn hóa đếm đầu BN đã ghép 50% và làm sạch cảnh báo Thu phí"
     }
   }
 }
