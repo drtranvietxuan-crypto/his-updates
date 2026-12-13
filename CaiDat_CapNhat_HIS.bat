@@ -25,7 +25,7 @@ if %errorLevel% neq 0 (
 echo [2/4] Dang giai nen de vao thu muc %TARGET_DIR%...
 
 if not exist "%TARGET_DIR%" mkdir "%TARGET_DIR%"
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Expand-Archive -LiteralPath '%TEMP_ZIP%' -DestinationPath '%TARGET_DIR%' -Force"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "if (Get-Command Expand-Archive -ErrorAction SilentlyContinue) { Expand-Archive -LiteralPath '%TEMP_ZIP%' -DestinationPath '%TARGET_DIR%' -Force } else { Add-Type -AssemblyName System.IO.Compression.FileSystem; $z=[System.IO.Compression.ZipFile]::OpenRead('%TEMP_ZIP%'); foreach($e in $z.Entries){ $p=Join-Path '%TARGET_DIR%' $e.FullName; if($e.FullName.EndsWith('/') -or $e.FullName.EndsWith('\')){ New-Item -ItemType Directory -Path $p -Force | Out-Null } else { $d=Split-Path $p -Parent; if(-not (Test-Path $d)){ New-Item -ItemType Directory -Path $d -Force | Out-Null }; [System.IO.Compression.ZipFileExtensions]::ExtractToFile($e,$p,$true) } }; $z.Dispose() }"
 if %errorLevel% neq 0 (
     echo.
     echo [LOI] Khong the giai nen vao %TARGET_DIR%.
@@ -45,15 +45,26 @@ if /i not "%~f0"=="%TARGET_DIR%\CaiDat_CapNhat_HIS.bat" (
 powershell -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; try { Invoke-WebRequest -Uri '%ICON_URL%' -OutFile '%TARGET_DIR%\his_icon.ico' -UseBasicParsing } catch {}; $ws = New-Object -ComObject WScript.Shell; $lnk = $ws.CreateShortcut([Environment]::GetFolderPath('Desktop') + '\Cap nhat VNPT HIS.lnk'); $lnk.TargetPath = '%TARGET_DIR%\CaiDat_CapNhat_HIS.bat'; $lnk.WorkingDirectory = '%TARGET_DIR%'; if (Test-Path '%TARGET_DIR%\his_icon.ico') { $lnk.IconLocation = '%TARGET_DIR%\his_icon.ico,0' }; $lnk.Description = 'Cai dat va cap nhat nhanh Bo Cong Cu VNPT HIS'; $lnk.Save()"
 
 echo [4/4] Mo trinh duyet, copy san "chrome://extensions" va mo thu muc %TARGET_DIR%...
-powershell -NoProfile -Command "Set-Clipboard 'chrome://extensions'" >nul 2>&1
-if exist "%ProgramFiles%\Google\Chrome\Application\chrome.exe" (
-    start "" "%ProgramFiles%\Google\Chrome\Application\chrome.exe"
-) else if exist "%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe" (
-    start "" "%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe"
-) else if exist "%LocalAppData%\CocCoc\Browser\Application\browser.exe" (
-    start "" "%LocalAppData%\CocCoc\Browser\Application\browser.exe"
+echo|set /p="chrome://extensions"|clip >nul 2>&1
+
+set "BROWSER_EXE="
+if exist "%ProgramFiles%\Google\Chrome\Application\chrome.exe" set "BROWSER_EXE=%ProgramFiles%\Google\Chrome\Application\chrome.exe"
+if not defined BROWSER_EXE if exist "%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe" set "BROWSER_EXE=%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe"
+if not defined BROWSER_EXE if exist "%LocalAppData%\Google\Chrome\Application\chrome.exe" set "BROWSER_EXE=%LocalAppData%\Google\Chrome\Application\chrome.exe"
+if not defined BROWSER_EXE if exist "%LocalAppData%\CocCoc\Browser\Application\browser.exe" set "BROWSER_EXE=%LocalAppData%\CocCoc\Browser\Application\browser.exe"
+if not defined BROWSER_EXE if exist "%ProgramFiles%\CocCoc\Browser\Application\browser.exe" set "BROWSER_EXE=%ProgramFiles%\CocCoc\Browser\Application\browser.exe"
+if not defined BROWSER_EXE if exist "%ProgramFiles(x86)%\CocCoc\Browser\Application\browser.exe" set "BROWSER_EXE=%ProgramFiles(x86)%\CocCoc\Browser\Application\browser.exe"
+if not defined BROWSER_EXE if exist "%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe" set "BROWSER_EXE=%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe"
+if not defined BROWSER_EXE if exist "%ProgramFiles%\Microsoft\Edge\Application\msedge.exe" set "BROWSER_EXE=%ProgramFiles%\Microsoft\Edge\Application\msedge.exe"
+if defined BROWSER_EXE goto :OPEN_BROWSER
+
+for /f "usebackq delims=" %%B in (`powershell -NoProfile -Command "$apps=@('chrome.exe','browser.exe','msedge.exe'); $roots=@('HKCU:\Software\Microsoft\Windows\CurrentVersion\App Paths','HKLM:\Software\Microsoft\Windows\CurrentVersion\App Paths'); foreach($a in $apps){ foreach($r in $roots){ $p=(Get-ItemProperty -Path (Join-Path $r $a) -ErrorAction SilentlyContinue).'(default)'; if($p){ $p=$p.Trim([char]34); if(Test-Path $p){ Write-Output $p; exit 0 } } } }"`) do set "BROWSER_EXE=%%B"
+
+:OPEN_BROWSER
+if defined BROWSER_EXE (
+    start "" "%BROWSER_EXE%"
 ) else (
-    start "" chrome >nul 2>&1
+    echo [LUU Y] Khong tu mo duoc trinh duyet - hay mo Chrome / Coc Coc / Edge thu cong!
 )
 explorer "%TARGET_DIR%"
 
@@ -66,7 +77,7 @@ echo     - TroLyDieuDuong
 echo   Da tao bieu tuong "Cap nhat VNPT HIS" ngoai Desktop!
 echo.
 echo   * Da copy san "chrome://extensions" vao bo nho tam:
-echo     -> Tren Chrome, bam Ctrl+L (hoac bam vao thanh dia chi),
+echo     -> Tren Chrome / Coc Coc / Edge, bam Ctrl+L (hoac thanh dia chi),
 echo        roi bam Ctrl+V va Enter de mo trang tien ich!
 echo   * Cai lan dau: Bat "Developer mode" -> keo tha 3 thu muc vao.
 echo   * Cap nhat: Bam nut Reload (tai lai) tren trang tien ich.
