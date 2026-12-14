@@ -11,8 +11,8 @@
       "note": "Tích hợp tự động báo phiên bản mới và tối ưu các module lâm sàng"
     },
     "TroLyDieuDuong": {
-      "version": "1.0.7",
-      "note": "Áp dụng quy tắc ghép ca chuyển khoa đã đánh 0.5 ngày (TOPUP_05 không tick nằm cùng giường để tròn 1.0, tránh hụt 0.25) khi ghép vào giường H đơn; bổ sung cảnh báo QUARTER_BED_LOSS nếu lỡ tick ghép gây 0.25 và khóa an toàn chống nhảy 1.5 ngày"
+      "version": "1.0.8",
+      "note": "Tự điền giường trống cuối Pha 1 cho ca mới/đổi dải giường (HSTM chuyển qua); gợi ý mã H riêng cho BN Thu phí khi full BHYT; chặn chạy lỗi thiếu giường & đổi placeholder 'Nhập mã'; đồng bộ chip và tab Không tính giường; bỏ qua phiếu XN phòng khám rỗng diễn biến & kẹp giờ vào khoa, sửa thứ tự điền cặp Ngày+Giờ tránh popup lỗi giả trên HIS"
     }
   }
 }
