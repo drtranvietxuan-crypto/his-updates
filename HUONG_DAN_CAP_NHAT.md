@@ -38,7 +38,11 @@ Tài liệu này mô tả quy trình chuẩn bắt buộc mỗi khi phát hành 
      "stringArrayEncoding": ["base64"]
    }
    ```
-3. Kiểm tra lại cú pháp (syntax check) của toàn bộ tệp `.js` sau khi làm rối để chắc chắn không có lỗi cú pháp.
+3. **NGOẠI LỆ BẮT BUỘC cho các tệp dùng `chrome.scripting.executeScript({ func: ... })`** (như 6 tệp của `TroLyLamSang_6in1`: `background.js` và 5 tệp `modules/*/popup.js`):
+   - **BẮT BUỘC tắt `stringArray: false`** (dùng `compact: true`, `controlFlowFlattening: false`, `stringArray: false`, `unicodeEscapeSequence: true`, `renameGlobals: false`).
+   - Lý do: Chrome chỉ sao chép thân hàm `func` sang tab VNPT HIS mà không mang theo bộ giải mã chuỗi `_0x...` ở đầu tệp → nếu bật `stringArray: true` sẽ gây `ReferenceError: _0x... is not defined`.
+   - Luôn chạy script chuẩn có chốt tự bảo vệ tại `C:\Users\Surface\.gemini\config\skills\vnpt-his-release\scripts\run_obfuscate.js`.
+4. Kiểm tra lại cú pháp (syntax check) của toàn bộ tệp `.js` sau khi làm rối để chắc chắn không có lỗi cú pháp.
 
 ### Bước 3: Đóng gói nén bí mật & dọn dẹp
 1. Nén toàn bộ nội dung bên trong `C:\Temp\VNPT_HIS_Build\` (gồm 3 thư mục con `TroLyHoSo/`, `TroLyLamSang_6in1/`, `TroLyDieuDuong/` ở cấp gốc của file ZIP) thành tệp:
