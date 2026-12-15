@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "portalUrl": "https://drxuan.io.vn/",
   "tools": {
     "TroLyHoSo": {
@@ -7,8 +7,8 @@
       "note": "Tích hợp tự động báo phiên bản mới và tối ưu xử lý hồ sơ"
     },
     "TroLyLamSang_6in1": {
-      "version": "1.0.4",
-      "note": "Tích hợp tự động báo phiên bản mới và tối ưu các module lâm sàng"
+      "version": "1.0.5",
+      "note": "Khắc phục triệt để lỗi ReferenceError khi tiêm script (executeScript func) ở 6 module sau khi đóng gói mã hóa (Diễn tiến, Khí dung, Pha thuốc, Toa mua ngoài, Truyền máu, Background)"
     },
     "TroLyDieuDuong": {
       "version": "1.0.8",
