@@ -11,8 +11,8 @@
       "note": "Khắc phục triệt để lỗi ReferenceError khi tiêm script (executeScript func) ở 6 module sau khi đóng gói mã hóa (Diễn tiến, Khí dung, Pha thuốc, Toa mua ngoài, Truyền máu, Background)"
     },
     "TroLyDieuDuong": {
-      "version": "1.0.8",
-      "note": "Tự điền giường trống cuối Pha 1 cho ca mới/đổi dải giường (HSTM chuyển qua); gợi ý mã H riêng cho BN Thu phí khi full BHYT; chặn chạy lỗi thiếu giường & đổi placeholder 'Nhập mã'; đồng bộ chip và tab Không tính giường; bỏ qua phiếu XN phòng khám rỗng diễn biến & kẹp giờ vào khoa, sửa thứ tự điền cặp Ngày+Giờ tránh popup lỗi giả trên HIS"
+      "version": "1.0.9",
+      "note": "Bổ sung cảnh báo nằm ghép 50% một mình (lẻ cặp), thiếu cơ số nhưng còn cặp ghép 50% thừa và đánh thủ công 0.5 ngày tại trại; tích hợp nút sửa 1-click Đổi Đơn 100% và Tách giường ghép sang giường trống Đơn 1.0 tránh thất thu ngày giường"
     }
   }
 }
