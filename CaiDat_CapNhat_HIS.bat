@@ -13,11 +13,26 @@ echo ====================================================================
 echo.
 echo [1/4] Dang tai goi cong cu moi nhat tu drxuan.io.vn...
 
-powershell -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -Uri '%ZIP_URL%' -OutFile '%TEMP_ZIP%' -UseBasicParsing"
-if %errorLevel% neq 0 (
+del /f /q "%TEMP_ZIP%" >nul 2>&1
+
+where curl.exe >nul 2>&1
+if %errorLevel% equ 0 (
+    curl.exe -L -f -s -S -o "%TEMP_ZIP%" "%ZIP_URL%" >nul 2>&1
+)
+
+if not exist "%TEMP_ZIP%" (
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "try { [Net.ServicePointManager]::SecurityProtocol = 3072 } catch {}; try { (New-Object System.Net.WebClient).DownloadFile('%ZIP_URL%', '%TEMP_ZIP%') } catch { exit 1 }" >nul 2>&1
+)
+
+if not exist "%TEMP_ZIP%" (
+    certutil -urlcache -split -f "%ZIP_URL%" "%TEMP_ZIP%" >nul 2>&1
+)
+
+if not exist "%TEMP_ZIP%" (
     echo.
     echo [LOI] Khong the tai goi cong cu tu may chu drxuan.io.vn.
-    echo Vui long kiem tra ket noi mang va thu lai!
+    echo * Nguyen nhan thuong gap: May Windows 7 chua ho tro TLS 1.2 hoac mang dang chan ket noi.
+    echo * Vui long kiem tra lai mang, hoac chay tren Windows 10/11!
     pause
     exit /b 1
 )
@@ -25,7 +40,7 @@ if %errorLevel% neq 0 (
 echo [2/4] Dang giai nen de vao thu muc %TARGET_DIR%...
 
 if not exist "%TARGET_DIR%" mkdir "%TARGET_DIR%"
-powershell -NoProfile -ExecutionPolicy Bypass -Command "if (Get-Command Expand-Archive -ErrorAction SilentlyContinue) { Expand-Archive -LiteralPath '%TEMP_ZIP%' -DestinationPath '%TARGET_DIR%' -Force } else { Add-Type -AssemblyName System.IO.Compression.FileSystem; $z=[System.IO.Compression.ZipFile]::OpenRead('%TEMP_ZIP%'); foreach($e in $z.Entries){ $p=Join-Path '%TARGET_DIR%' $e.FullName; if($e.FullName.EndsWith('/') -or $e.FullName.EndsWith('\')){ New-Item -ItemType Directory -Path $p -Force | Out-Null } else { $d=Split-Path $p -Parent; if(-not (Test-Path $d)){ New-Item -ItemType Directory -Path $d -Force | Out-Null }; [System.IO.Compression.ZipFileExtensions]::ExtractToFile($e,$p,$true) } }; $z.Dispose() }"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "if (Get-Command Expand-Archive -ErrorAction SilentlyContinue) { Expand-Archive -LiteralPath '%TEMP_ZIP%' -DestinationPath '%TARGET_DIR%' -Force } else { try { Add-Type -AssemblyName System.IO.Compression.FileSystem; $z=[System.IO.Compression.ZipFile]::OpenRead('%TEMP_ZIP%'); foreach($e in $z.Entries){ $p=Join-Path '%TARGET_DIR%' $e.FullName; if($e.FullName.EndsWith('/') -or $e.FullName.EndsWith('\')){ New-Item -ItemType Directory -Path $p -Force | Out-Null } else { $d=Split-Path $p -Parent; if(-not (Test-Path $d)){ New-Item -ItemType Directory -Path $d -Force | Out-Null }; [System.IO.Compression.ZipFileExtensions]::ExtractToFile($e,$p,$true) } }; $z.Dispose() } catch { $sh=New-Object -ComObject Shell.Application; $zip=$sh.NameSpace('%TEMP_ZIP%'); $dst=$sh.NameSpace('%TARGET_DIR%'); if(-not $zip -or -not $dst){ exit 1 }; $dst.CopyHere($zip.Items(), 20) } }"
 if %errorLevel% neq 0 (
     echo.
     echo [LOI] Khong the giai nen vao %TARGET_DIR%.
@@ -42,7 +57,15 @@ if /i not "%~f0"=="%TARGET_DIR%\CaiDat_CapNhat_HIS.bat" (
     copy /y "%~f0" "%TARGET_DIR%\CaiDat_CapNhat_HIS.bat" >nul 2>&1
 )
 
-powershell -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; try { Invoke-WebRequest -Uri '%ICON_URL%' -OutFile '%TARGET_DIR%\his_icon.ico' -UseBasicParsing } catch {}; $ws = New-Object -ComObject WScript.Shell; $lnk = $ws.CreateShortcut([Environment]::GetFolderPath('Desktop') + '\Cap nhat VNPT HIS.lnk'); $lnk.TargetPath = '%TARGET_DIR%\CaiDat_CapNhat_HIS.bat'; $lnk.WorkingDirectory = '%TARGET_DIR%'; if (Test-Path '%TARGET_DIR%\his_icon.ico') { $lnk.IconLocation = '%TARGET_DIR%\his_icon.ico,0' }; $lnk.Description = 'Cai dat va cap nhat nhanh Bo Cong Cu VNPT HIS'; $lnk.Save()"
+where curl.exe >nul 2>&1
+if %errorLevel% equ 0 (
+    curl.exe -L -f -s -S -o "%TARGET_DIR%\his_icon.ico" "%ICON_URL%" >nul 2>&1
+)
+if not exist "%TARGET_DIR%\his_icon.ico" (
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "try { [Net.ServicePointManager]::SecurityProtocol = 3072 } catch {}; try { (New-Object System.Net.WebClient).DownloadFile('%ICON_URL%', '%TARGET_DIR%\his_icon.ico') } catch {}" >nul 2>&1
+)
+
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ws = New-Object -ComObject WScript.Shell; $lnk = $ws.CreateShortcut([Environment]::GetFolderPath('Desktop') + '\Cap nhat VNPT HIS.lnk'); $lnk.TargetPath = '%TARGET_DIR%\CaiDat_CapNhat_HIS.bat'; $lnk.WorkingDirectory = '%TARGET_DIR%'; if (Test-Path '%TARGET_DIR%\his_icon.ico') { $lnk.IconLocation = '%TARGET_DIR%\his_icon.ico,0' }; $lnk.Description = 'Cai dat va cap nhat nhanh Bo Cong Cu VNPT HIS'; $lnk.Save()"
 
 echo [4/4] Mo trinh duyet, copy san "chrome://extensions" va mo thu muc %TARGET_DIR%...
 echo|set /p="chrome://extensions"|clip >nul 2>&1
