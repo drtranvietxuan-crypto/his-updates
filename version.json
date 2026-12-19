@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-19",
   "portalUrl": "https://drxuan.io.vn/",
   "tools": {
     "TroLyHoSo": {
-      "version": "1.0.2",
-      "note": "Tích hợp tự động báo phiên bản mới và tối ưu xử lý hồ sơ"
+      "version": "1.0.3",
+      "note": "Tự quay về Menu chính khi đóng popup; sửa lỗi ký số BBHC (Thư ký) bỏ qua phiếu trống và bắt đúng thông báo SmartCA; sửa lỗi đếm số ca theo máy CĐHA không bị reset về 1; bổ sung đầy đủ 24 chỉ số tham chiếu Công thức máu; đồng bộ giờ TTPT/CĐHA 2 chiều với Trợ Lý Lâm Sàng"
     },
     "TroLyLamSang_6in1": {
-      "version": "1.0.5",
-      "note": "Khắc phục triệt để lỗi ReferenceError khi tiêm script (executeScript func) ở 6 module sau khi đóng gói mã hóa (Diễn tiến, Khí dung, Pha thuốc, Toa mua ngoài, Truyền máu, Background)"
+      "version": "1.0.6",
+      "note": "Giao diện Dashboard 7 công cụ có Dark Mode đồng bộ & tự hạ popup; tách riêng tab Khí dung & Test đường (bổ sung Test đường mỗi 2h truyền Insulin TM & giờ tự chọn); chống trùng giờ +1 phút xuyên máy/xuyên trại đồng bộ TTPT; đồng bộ cân nặng từ Phiếu dinh dưỡng; hỗ trợ pha thuốc không ghi ml (Basmicin); tăng cường chốt an toàn chỉ-đọc & chống can thiệp XML"
     },
     "TroLyDieuDuong": {
       "version": "1.0.9",
