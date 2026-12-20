@@ -12,7 +12,9 @@ echo ""
 echo "[1/3] Dang tai goi cong cu moi nhat tu drxuan.io.vn..."
 curl -fsSL "$ZIP_URL" -o "$TMP_ZIP"
 
-echo "[2/3] Dang giai nen vao thu muc $TARGET_DIR..."
+echo "[2/3] Dang don sach ban cu va giai nen vao thu muc $TARGET_DIR..."
+rm -rf "$TARGET_DIR/TroLyHoSo" "$TARGET_DIR/TroLyLamSang_6in1" "$TARGET_DIR/TroLyDieuDuong"
+find "$TARGET_DIR" -maxdepth 1 -name "*\\\\*" -delete 2>/dev/null || true
 mkdir -p "$TARGET_DIR"
 unzip -qo "$TMP_ZIP" -d "$TARGET_DIR"
 rm -f "$TMP_ZIP"
