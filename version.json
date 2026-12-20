@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-20",
-  "portalUrl": "https://drxuan.io.vn/",
-  "tools": {
-    "TroLyHoSo": {
-      "version": "1.0.3",
-      "note": "Cập nhật module hồ sơ, ký số trưởng khoa, tiền sử và tối ưu đồng bộ"
-    },
-    "TroLyLamSang_6in1": {
-      "version": "1.0.6",
-      "note": "Cập nhật module lâm sàng, khí dung, ra viện và bảo vệ an toàn dữ liệu"
-    },
-    "TroLyDieuDuong": {
-      "version": "1.0.10",
-      "note": "Menu chính lưới 3 cột đồng bộ; tách Cấp ngày giường mở ra Tab Chrome toàn màn hình (1 tab duy nhất qua background.js, chữ 15px có A-/A+ & Sáng/Tối, đệm RAM phiên không ghi dữ liệu BN ra ổ cứng); cảnh báo ghép lệch 1 bên (1.0+0.5=1.5) kèm nút Đổi 50% 1-click; chặn báo nhầm ghép thừa khi chỉ còn trống HSCC/HSTC và chặn hiện xanh Khớp cơ số khi còn trùng giường"
-    }
-  }
+    "updatedAt":  "2026-12-20",
+    "portalUrl":  "https://drxuan.io.vn/",
+    "tools":  {
+                  "TroLyHoSo":  {
+                                    "version":  "1.0.4",
+                                    "note":  "Tách Tiền sử 360° ra tab Chrome toàn màn hình kèm đệm RAM phiên 15 ca; lọc tờ phụ khi lấy bác sĩ điều trị và thuốc đủ cả ngày chính; sửa đếm số ca máy siêu âm trên máy khác; đồng bộ menu chính lưới 3 cột ô vuông"
+                                },
+                  "TroLyLamSang_6in1":  {
+                                            "version":  "1.0.7",
+                                            "note":  "Đồng bộ menu chính lưới 3 cột ô vuông; bỏ nút bật/tắt tự hạ popup và khóa mặc định bật"
+                                        },
+                  "TroLyDieuDuong":  {
+                                         "version":  "1.0.10",
+                                         "note":  "Menu chính lưới 3 cột đồng bộ; tách Cấp ngày giường mở ra Tab Chrome toàn màn hình (1 tab duy nhất qua background.js, chữ 15px có A-/A+ \u0026 Sáng/Tối, đệm RAM phiên không ghi dữ liệu BN ra ổ cứng); cảnh báo ghép lệch 1 bên (1.0+0.5=1.5) kèm nút Đổi 50% 1-click; chặn báo nhầm ghép thừa khi chỉ còn trống HSCC/HSTC và chặn hiện xanh Khớp cơ số khi còn trùng giường"
+                                     }
+              }
 }
