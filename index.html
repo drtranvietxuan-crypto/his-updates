@@ -380,6 +380,99 @@
       font-weight: 600;
     }
 
+    .mac-toggle-btn {
+      margin-top: 10px;
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .mac-toggle-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .mac-box {
+      display: none;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 22px;
+    }
+
+    .mac-box.open {
+      display: block;
+    }
+
+    .mac-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .mac-box-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .mac-cmd-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 12.5px;
+      margin: 10px 0 12px;
+      flex-wrap: wrap;
+    }
+
+    .mac-cmd-row code {
+      word-break: break-all;
+    }
+
+    .btn-copy-mac {
+      border: none;
+      background: #2563eb;
+      color: #ffffff;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: filter 0.15s ease;
+    }
+
+    .btn-copy-mac:hover {
+      filter: brightness(1.1);
+    }
+
+    .mac-steps {
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.65;
+    }
+
     /* Clinical Disclaimer */
     .safety-banner {
       margin: 0 0 12px;
@@ -1592,7 +1685,7 @@
             Tự động tải gói mới nhất, giải nén vào <strong>C:\VNPT_HIS_Tools\</strong>, tạo biểu tượng <strong>Cap nhat VNPT HIS</strong> ngoài Desktop và mở sẵn cửa sổ cài đặt.
           </div>
           <div class="file-meta">
-            <span>Windows 10 / 11</span>
+            <span>Windows 7 / 10 / 11</span>
             <span>Chrome / Cốc Cốc / Edge</span>
             <span>Tải 1 lần dùng cho mọi bản cập nhật</span>
           </div>
@@ -1606,6 +1699,26 @@
             </svg>
             Tải CaiDat_CapNhat_HIS.bat
           </a>
+          <button type="button" class="mac-toggle-btn" id="macToggleBtn">
+            Dùng MacBook (macOS)? Bấm xem cách cài 1 dòng lệnh &darr;
+          </button>
+        </div>
+      </div>
+
+      <div class="mac-box" id="macBox">
+        <div class="mac-box-head">
+          <div class="mac-box-title">Cài đặt &amp; Cập nhật nhanh cho MacBook (macOS)</div>
+          <span class="version-badge" style="position:static;">macOS + Chrome / Cốc Cốc</span>
+        </div>
+        <div class="mac-steps">
+          Tệp <strong>.bat</strong> chỉ dùng trên Windows. Trên <strong>MacBook</strong>, anh/chị sao chép dòng lệnh dưới đây, mở ứng dụng <strong>Terminal</strong> (bấm <span class="kbd">Cmd + Space</span>, gõ <span class="kbd">Terminal</span> rồi nhấn Enter), dán vào và nhấn Enter:
+        </div>
+        <div class="mac-cmd-row">
+          <code id="macCmdText">curl -fsSL https://drxuan.io.vn/CaiDat_CapNhat_HIS_Mac.sh | bash</code>
+          <button type="button" class="btn-copy-mac" id="macCopyBtn">Sao chép lệnh</button>
+        </div>
+        <div class="mac-steps">
+          Lệnh sẽ tự tải gói mới nhất, giải nén 3 thư mục vào <span class="kbd">~/VNPT_HIS_Tools</span>, mở sẵn Finder và copy <span class="kbd">chrome://extensions</span> (bấm <span class="kbd">Cmd + L</span> &rarr; <span class="kbd">Cmd + V</span> &rarr; Enter trên Chrome rồi kéo thả 3 thư mục vào).
         </div>
       </div>
 
@@ -2115,6 +2228,33 @@
       });
 
       render(0);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const macBox = document.getElementById('macBox');
+      const macToggleBtn = document.getElementById('macToggleBtn');
+      const macCopyBtn = document.getElementById('macCopyBtn');
+      const macCmdText = document.getElementById('macCmdText');
+
+      if (/Mac/i.test(navigator.platform || navigator.userAgent)) {
+        macBox.classList.add('open');
+      }
+
+      macToggleBtn.addEventListener('click', () => {
+        macBox.classList.toggle('open');
+      });
+
+      macCopyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(macCmdText.textContent.trim());
+          macCopyBtn.textContent = 'Đã sao chép ✓';
+          setTimeout(() => { macCopyBtn.textContent = 'Sao chép lệnh'; }, 2000);
+        } catch {
+          macCopyBtn.textContent = 'Hãy bôi đen & Cmd+C';
+        }
+      });
     })();
   </script>
 </body>
