@@ -1,10 +1,10 @@
 {
-    "updatedAt":  "2026-12-20",
+    "updatedAt":  "2026-12-21",
     "portalUrl":  "https://drxuan.io.vn/",
     "tools":  {
                   "TroLyHoSo":  {
-                                    "version":  "1.0.5",
-                                    "note":  "Sửa lỗi đếm số ca toàn phòng máy siêu âm/điện tim từ server (truyền đúng cờ doneFlag=1 cho sieuam/dientim_hienthi_chitiet_svv để lấy đủ STT_MAYCDHA trên mọi máy); tách Tiền sử 360° tab riêng + đệm RAM 15 ca; đồng bộ menu chính lưới 3 cột ô vuông"
+                                    "version":  "1.0.6",
+                                    "note":  "Mở rộng toàn viện: Hội chẩn tải trực tiếp danh sách 851 NV toàn viện có lọc khoa, khớp tên thông minh và điền thẳng mã NV (chống treo popup); Phòng mổ tự lấy khoa đang đăng nhập và gợi ý BS toàn viện; bỏ tên khoa gắn cứng ở Bìa BA \u0026 Tiền sử 360°"
                                 },
                   "TroLyLamSang_6in1":  {
                                             "version":  "1.0.7",
