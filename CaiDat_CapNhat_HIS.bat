@@ -36,10 +36,13 @@ echo [1/4] Dang tai goi cong cu moi nhat tu drxuan.io.vn...
 
 del /f /q "%TEMP_ZIP%" >nul 2>&1
 
-"%CURL_EXE%" -L -f -s -S -o "%TEMP_ZIP%" "%ZIP_URL%" >nul 2>&1
+"%CURL_EXE%" -L -f --ssl-no-revoke -s -S -o "%TEMP_ZIP%" "%ZIP_URL%" >nul 2>&1
+if not exist "%TEMP_ZIP%" (
+    "%CURL_EXE%" -L -f -k -s -S -o "%TEMP_ZIP%" "%ZIP_URL%" >nul 2>&1
+)
 
 if not exist "%TEMP_ZIP%" (
-    "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -Command "try { [Net.ServicePointManager]::SecurityProtocol = 3072 } catch {}; try { (New-Object System.Net.WebClient).DownloadFile('%ZIP_URL%', '%TEMP_ZIP%') } catch { exit 1 }" >nul 2>&1
+    "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -Command "try { [Net.ServicePointManager]::SecurityProtocol = 3072 } catch {}; try { $wc = New-Object System.Net.WebClient; $wc.UseDefaultCredentials = $true; $wc.DownloadFile('%ZIP_URL%', '%TEMP_ZIP%') } catch { exit 1 }" >nul 2>&1
 )
 
 if not exist "%TEMP_ZIP%" (
@@ -52,14 +55,22 @@ if not exist "%TEMP_ZIP%" (
         goto :CHECK_ZIP_READY
     )
     if defined BROWSER_EXE (
-        echo * Windows 7/cu thieu TLS 1.2 - Dang nho trinh duyet tai ho tro...
+        echo * Dang nho trinh duyet tai ho tro (vui long bam Keep/Save neu trinh duyet hoi)...
         del /f /q "%USERPROFILE%\Downloads\pkg_kg2026_x9a7b*.zip" >nul 2>&1
+        del /f /q "%USERPROFILE%\Desktop\pkg_kg2026_x9a7b*.zip" >nul 2>&1
         start "" "%BROWSER_EXE%" "%ZIP_URL%"
-        for /l %%T in (1,1,25) do (
+        for /l %%T in (1,1,30) do (
             if not exist "%USERPROFILE%\Downloads\pkg_kg2026_x9a7b*.crdownload" (
                 for /f "delims=" %%F in ('dir /b /a-d /o-d "%USERPROFILE%\Downloads\pkg_kg2026_x9a7b*.zip" 2^>nul') do (
                     copy /y "%USERPROFILE%\Downloads\pkg_kg2026_x9a7b*.zip" "%TEMP_ZIP%" >nul 2>&1
                     del /f /q "%USERPROFILE%\Downloads\pkg_kg2026_x9a7b*.zip" >nul 2>&1
+                    goto :CHECK_ZIP_READY
+                )
+            )
+            if not exist "%USERPROFILE%\Desktop\pkg_kg2026_x9a7b*.crdownload" (
+                for /f "delims=" %%F in ('dir /b /a-d /o-d "%USERPROFILE%\Desktop\pkg_kg2026_x9a7b*.zip" 2^>nul') do (
+                    copy /y "%USERPROFILE%\Desktop\pkg_kg2026_x9a7b*.zip" "%TEMP_ZIP%" >nul 2>&1
+                    del /f /q "%USERPROFILE%\Desktop\pkg_kg2026_x9a7b*.zip" >nul 2>&1
                     goto :CHECK_ZIP_READY
                 )
             )
