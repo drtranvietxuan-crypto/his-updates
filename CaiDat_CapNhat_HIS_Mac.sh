@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-ZIP_URL="https://drxuan.io.vn/pkg_kg2026_x9a7b.zip"
+ZIP_URL="https://drxuan.io.vn/pkg_kg2026_x9a7b.zip?t=$(date +%s)"
 TARGET_DIR="$HOME/VNPT_HIS_Tools"
 TMP_ZIP="/tmp/his_pkg_tmp.zip"
 
@@ -12,8 +12,8 @@ echo "===================================================================="
 echo ""
 echo "[1/4] Dang tai goi cong cu moi nhat tu drxuan.io.vn..."
 rm -f "$TMP_ZIP"
-if ! curl -fsSL "$ZIP_URL" -o "$TMP_ZIP" 2>/dev/null; then
-    curl -fsSLk "$ZIP_URL" -o "$TMP_ZIP"
+if ! curl -4 -fsSL --connect-timeout 8 --max-time 30 -H "Cache-Control: no-cache" "$ZIP_URL" -o "$TMP_ZIP" 2>/dev/null; then
+    curl -4 -fsSLk --connect-timeout 8 --max-time 30 -H "Cache-Control: no-cache" "$ZIP_URL" -o "$TMP_ZIP"
 fi
 
 ZIP_SIZE=$(wc -c < "$TMP_ZIP" | tr -d ' ')

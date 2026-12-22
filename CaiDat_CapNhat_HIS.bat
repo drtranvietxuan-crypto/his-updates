@@ -2,7 +2,8 @@
 chcp 65001 >nul
 title Cai dat va Cap nhat Bo Cong Cu VNPT HIS - Dr. Xuan
 
-set "ZIP_URL=https://drxuan.io.vn/pkg_kg2026_x9a7b.zip"
+set "BASE_ZIP_URL=https://drxuan.io.vn/pkg_kg2026_x9a7b.zip"
+set "ZIP_URL=%BASE_ZIP_URL%?t=%RANDOM%%RANDOM%"
 set "ICON_URL=https://drxuan.io.vn/assets/his_icon.ico"
 set "TARGET_DIR=C:\VNPT_HIS_Tools"
 set "TEMP_ZIP=%TEMP%\his_pkg_tmp.zip"
@@ -49,23 +50,23 @@ echo [1/4] Dang tai goi cong cu moi nhat tu drxuan.io.vn...
 
 del /f /q "%TEMP_ZIP%" >nul 2>&1
 
-:: Cach 1: curl (Windows 10/11) kem --ssl-no-revoke va -k vuot tuong lua benh vien
-"%CURL_EXE%" -L -f --ssl-no-revoke -s -S -o "%TEMP_ZIP%" "%ZIP_URL%" >nul 2>&1
+:: Cach 1: curl (Windows 10/11) ep IPv4 (-4), timeout nhanh 6s, chong cache & vuot tuong lua SSL benh vien
+"%CURL_EXE%" -4 -L -f --ssl-no-revoke --connect-timeout 6 --max-time 25 -H "Cache-Control: no-cache" -s -S -o "%TEMP_ZIP%" "%ZIP_URL%" >nul 2>&1
 call :VALIDATE_ZIP "%TEMP_ZIP%"
 if not exist "%TEMP_ZIP%" (
-    "%CURL_EXE%" -L -f -k -s -S -o "%TEMP_ZIP%" "%ZIP_URL%" >nul 2>&1
+    "%CURL_EXE%" -4 -L -f -k --connect-timeout 6 --max-time 25 -H "Cache-Control: no-cache" -s -S -o "%TEMP_ZIP%" "%ZIP_URL%" >nul 2>&1
     call :VALIDATE_ZIP "%TEMP_ZIP%"
 )
 
 :: Cach 2: PowerShell WebClient (ho tro TLS 1.2 + Proxy mac dinh + bo qua loi SSL noi bo)
 if not exist "%TEMP_ZIP%" (
-    "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -Command "try { [Net.ServicePointManager]::SecurityProtocol = 3072 -bor 768 -bor 192 } catch {}; try { [Net.ServicePointManager]::ServerCertificateValidationCallback = { $true } } catch {}; try { $wc = New-Object System.Net.WebClient; $wc.UseDefaultCredentials = $true; $wc.DownloadFile('%ZIP_URL%', '%TEMP_ZIP%') } catch { exit 1 }" >nul 2>&1
+    "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -Command "try { [Net.ServicePointManager]::SecurityProtocol = 3072 -bor 768 -bor 192 } catch {}; try { [Net.ServicePointManager]::ServerCertificateValidationCallback = { $true } } catch {}; try { $wc = New-Object System.Net.WebClient; $wc.UseDefaultCredentials = $true; $wc.CachePolicy = New-Object System.Net.Cache.RequestCachePolicy([System.Net.Cache.RequestCacheLevel]::NoCacheNoStore); $wc.DownloadFile('%ZIP_URL%', '%TEMP_ZIP%') } catch { exit 1 }" >nul 2>&1
     call :VALIDATE_ZIP "%TEMP_ZIP%"
 )
 
 :: Cach 3: certutil (co san tu Windows 7 tro len, xoa cache cu truoc khi tai)
 if not exist "%TEMP_ZIP%" (
-    "%CERT_EXE%" -urlcache -f -delete "%ZIP_URL%" >nul 2>&1
+    "%CERT_EXE%" -urlcache -f -delete "%BASE_ZIP_URL%" >nul 2>&1
     "%CERT_EXE%" -urlcache -split -f "%ZIP_URL%" "%TEMP_ZIP%" >nul 2>&1
     call :VALIDATE_ZIP "%TEMP_ZIP%"
 )
@@ -169,9 +170,11 @@ if /i not "%~f0"=="%TARGET_DIR%\CaiDat_CapNhat_HIS.bat" (
     copy /y "%~f0" "%TARGET_DIR%\CaiDat_CapNhat_HIS.bat" >nul 2>&1
 )
 
-"%CURL_EXE%" -L -f --ssl-no-revoke -s -S -o "%TARGET_DIR%\his_icon.ico" "%ICON_URL%" >nul 2>&1
 if not exist "%TARGET_DIR%\his_icon.ico" (
-    "%CURL_EXE%" -L -f -k -s -S -o "%TARGET_DIR%\his_icon.ico" "%ICON_URL%" >nul 2>&1
+    "%CURL_EXE%" -4 -L -f --ssl-no-revoke --connect-timeout 5 --max-time 12 -s -S -o "%TARGET_DIR%\his_icon.ico" "%ICON_URL%" >nul 2>&1
+)
+if not exist "%TARGET_DIR%\his_icon.ico" (
+    "%CURL_EXE%" -4 -L -f -k --connect-timeout 5 --max-time 12 -s -S -o "%TARGET_DIR%\his_icon.ico" "%ICON_URL%" >nul 2>&1
 )
 if not exist "%TARGET_DIR%\his_icon.ico" (
     "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -Command "try { [Net.ServicePointManager]::SecurityProtocol = 3072 } catch {}; try { [Net.ServicePointManager]::ServerCertificateValidationCallback = { $true } } catch {}; try { (New-Object System.Net.WebClient).DownloadFile('%ICON_URL%', '%TARGET_DIR%\his_icon.ico') } catch {}" >nul 2>&1
@@ -201,12 +204,25 @@ if defined BROWSER_EXE (
 )
 "%SystemRoot%\explorer.exe" "%TARGET_DIR%"
 
+set "VER_HOSO=?"
+set "VER_LAMSANG=?"
+set "VER_DIEUDUONG=?"
+for /f "tokens=2 delims=:," %%V in ('findstr /c:"\"version\"" "%TARGET_DIR%\TroLyHoSo\manifest.json" 2^>nul') do set "VER_HOSO=%%~V"
+for /f "tokens=2 delims=:," %%V in ('findstr /c:"\"version\"" "%TARGET_DIR%\TroLyLamSang_6in1\manifest.json" 2^>nul') do set "VER_LAMSANG=%%~V"
+for /f "tokens=2 delims=:," %%V in ('findstr /c:"\"version\"" "%TARGET_DIR%\TroLyDieuDuong\manifest.json" 2^>nul') do set "VER_DIEUDUONG=%%~V"
+set "VER_HOSO=%VER_HOSO: =%"
+set "VER_HOSO=%VER_HOSO:"=%"
+set "VER_LAMSANG=%VER_LAMSANG: =%"
+set "VER_LAMSANG=%VER_LAMSANG:"=%"
+set "VER_DIEUDUONG=%VER_DIEUDUONG: =%"
+set "VER_DIEUDUONG=%VER_DIEUDUONG:"=%"
+
 echo.
 echo ====================================================================
 echo   HOAN TAT! Da cap nhat 3 thu muc tai: %TARGET_DIR%
-echo     - TroLyHoSo
-echo     - TroLyLamSang_6in1
-echo     - TroLyDieuDuong
+echo     - TroLyHoSo          ^(v%VER_HOSO%^)
+echo     - TroLyLamSang_6in1  ^(v%VER_LAMSANG%^)
+echo     - TroLyDieuDuong     ^(v%VER_DIEUDUONG%^)
 echo   Da tao bieu tuong "Cap nhat VNPT HIS" ngoai Desktop!
 echo.
 echo   * Da copy san "chrome://extensions" vao bo nho tam:
@@ -214,6 +230,8 @@ echo     -^> Tren Chrome / Coc Coc / Edge, bam Ctrl+L ^(hoac thanh dia chi^),
 echo        roi bam Ctrl+V va Enter de mo trang tien ich!
 echo   * Cai lan dau: Bat "Developer mode" -^> keo tha 3 thu muc vao.
 echo   * Cap nhat: Bam nut Reload ^(tai lai^) tren trang tien ich.
+echo     ^(Neu van bao NEW: Xoa ban cu trong chrome://extensions roi keo tha
+echo      lai tu %TARGET_DIR% de dam bao dung thu muc moi!^)
 echo ====================================================================
 pause
 exit /b 0
