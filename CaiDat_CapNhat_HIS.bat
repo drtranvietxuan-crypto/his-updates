@@ -18,6 +18,16 @@ if not exist "%CERT_EXE%" set "CERT_EXE=certutil.exe"
 
 set "TAR_EXE=%SystemRoot%\System32\tar.exe"
 
+set "BROWSER_EXE="
+if exist "%ProgramFiles%\Google\Chrome\Application\chrome.exe" set "BROWSER_EXE=%ProgramFiles%\Google\Chrome\Application\chrome.exe"
+if not defined BROWSER_EXE if exist "%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe" set "BROWSER_EXE=%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe"
+if not defined BROWSER_EXE if exist "%LocalAppData%\Google\Chrome\Application\chrome.exe" set "BROWSER_EXE=%LocalAppData%\Google\Chrome\Application\chrome.exe"
+if not defined BROWSER_EXE if exist "%LocalAppData%\CocCoc\Browser\Application\browser.exe" set "BROWSER_EXE=%LocalAppData%\CocCoc\Browser\Application\browser.exe"
+if not defined BROWSER_EXE if exist "%ProgramFiles%\CocCoc\Browser\Application\browser.exe" set "BROWSER_EXE=%ProgramFiles%\CocCoc\Browser\Application\browser.exe"
+if not defined BROWSER_EXE if exist "%ProgramFiles(x86)%\CocCoc\Browser\Application\browser.exe" set "BROWSER_EXE=%ProgramFiles(x86)%\CocCoc\Browser\Application\browser.exe"
+if not defined BROWSER_EXE if exist "%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe" set "BROWSER_EXE=%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe"
+if not defined BROWSER_EXE if exist "%ProgramFiles%\Microsoft\Edge\Application\msedge.exe" set "BROWSER_EXE=%ProgramFiles%\Microsoft\Edge\Application\msedge.exe"
+
 echo ====================================================================
 echo   CAI DAT / CAP NHAT BO CONG CU VNPT HIS - BS. TRAN VIET XUAN
 echo ====================================================================
@@ -36,6 +46,29 @@ if not exist "%TEMP_ZIP%" (
     "%CERT_EXE%" -urlcache -split -f "%ZIP_URL%" "%TEMP_ZIP%" >nul 2>&1
 )
 
+if not exist "%TEMP_ZIP%" (
+    for /f "delims=" %%F in ('dir /b /a-d /o-d "%~dp0pkg_kg2026_x9a7b*.zip" 2^>nul') do (
+        copy /y "%~dp0%%F" "%TEMP_ZIP%" >nul 2>&1
+        goto :CHECK_ZIP_READY
+    )
+    if defined BROWSER_EXE (
+        echo * Windows 7/cu thieu TLS 1.2 - Dang nho trinh duyet tai ho tro...
+        del /f /q "%USERPROFILE%\Downloads\pkg_kg2026_x9a7b*.zip" >nul 2>&1
+        start "" "%BROWSER_EXE%" "%ZIP_URL%"
+        for /l %%T in (1,1,25) do (
+            if not exist "%USERPROFILE%\Downloads\pkg_kg2026_x9a7b*.crdownload" (
+                for /f "delims=" %%F in ('dir /b /a-d /o-d "%USERPROFILE%\Downloads\pkg_kg2026_x9a7b*.zip" 2^>nul') do (
+                    copy /y "%USERPROFILE%\Downloads\pkg_kg2026_x9a7b*.zip" "%TEMP_ZIP%" >nul 2>&1
+                    del /f /q "%USERPROFILE%\Downloads\pkg_kg2026_x9a7b*.zip" >nul 2>&1
+                    goto :CHECK_ZIP_READY
+                )
+            )
+            ping -n 2 127.0.0.1 >nul
+        )
+    )
+)
+
+:CHECK_ZIP_READY
 if not exist "%TEMP_ZIP%" (
     echo.
     echo [LOI] Khong the tai goi cong cu tu may chu drxuan.io.vn.
@@ -111,16 +144,6 @@ del /f /q "%VBS_LNK%" >nul 2>&1
 
 echo [4/4] Mo trinh duyet, copy san "chrome://extensions" va mo thu muc %TARGET_DIR%...
 echo|set /p="chrome://extensions"|"%SystemRoot%\System32\clip.exe" >nul 2>&1
-
-set "BROWSER_EXE="
-if exist "%ProgramFiles%\Google\Chrome\Application\chrome.exe" set "BROWSER_EXE=%ProgramFiles%\Google\Chrome\Application\chrome.exe"
-if not defined BROWSER_EXE if exist "%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe" set "BROWSER_EXE=%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe"
-if not defined BROWSER_EXE if exist "%LocalAppData%\Google\Chrome\Application\chrome.exe" set "BROWSER_EXE=%LocalAppData%\Google\Chrome\Application\chrome.exe"
-if not defined BROWSER_EXE if exist "%LocalAppData%\CocCoc\Browser\Application\browser.exe" set "BROWSER_EXE=%LocalAppData%\CocCoc\Browser\Application\browser.exe"
-if not defined BROWSER_EXE if exist "%ProgramFiles%\CocCoc\Browser\Application\browser.exe" set "BROWSER_EXE=%ProgramFiles%\CocCoc\Browser\Application\browser.exe"
-if not defined BROWSER_EXE if exist "%ProgramFiles(x86)%\CocCoc\Browser\Application\browser.exe" set "BROWSER_EXE=%ProgramFiles(x86)%\CocCoc\Browser\Application\browser.exe"
-if not defined BROWSER_EXE if exist "%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe" set "BROWSER_EXE=%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe"
-if not defined BROWSER_EXE if exist "%ProgramFiles%\Microsoft\Edge\Application\msedge.exe" set "BROWSER_EXE=%ProgramFiles%\Microsoft\Edge\Application\msedge.exe"
 
 if defined BROWSER_EXE (
     start "" "%BROWSER_EXE%"
