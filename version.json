@@ -15,8 +15,8 @@
       "note": "Rút ngắn thời gian kiểm tra cập nhật tự động (mở popup 5 phút, chạy nền 30 phút); kèm đầy đủ 3 chốt nghiệp vụ ngày 23/12/2026 (đề xuất Hồi sức cấp cứu QĐ 53/QĐ-BV, giải phóng giường chuyển viện TRANG_THAI=4, tái cấp giường 0.5 ngày & cấm ghép mã T), tự tách cặp ghép kế thừa trùng giường và khóa cứng chỉ đọc HISReadOnlyGuard"
     },
     "TroLyKeHoachTongHop": {
-      "version": "1.1.0",
-      "note": "Phát hành đầu tiên: Tổng hợp Giao ban viện (06:00 → 06:00) thuần chỉ đọc qua HISReadOnlyGuard, tích hợp xuất PowerPoint (.pptx) trực tiếp trong trình duyệt (theo mẫu gốc hoặc tạo mới 6 slide), ẩn danh hoàn toàn Slide 11 (0% thông tin cá nhân người bệnh)"
+      "version": "1.1.1",
+      "note": "Bổ sung bộ icon nhận diện 16/48/128 và giao diện header mới; giữ nguyên tổng hợp Giao ban viện (06:00 → 06:00) thuần chỉ đọc và xuất PowerPoint (.pptx) trực tiếp"
     }
   }
 }
