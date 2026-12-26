@@ -15,8 +15,8 @@
       "note": "Rút ngắn thời gian kiểm tra cập nhật tự động (mở popup 5 phút, chạy nền 30 phút); kèm đầy đủ 3 chốt nghiệp vụ ngày 23/12/2026 (đề xuất Hồi sức cấp cứu QĐ 53/QĐ-BV, giải phóng giường chuyển viện TRANG_THAI=4, tái cấp giường 0.5 ngày & cấm ghép mã T), tự tách cặp ghép kế thừa trùng giường và khóa cứng chỉ đọc HISReadOnlyGuard"
     },
     "TroLyKeHoachTongHop": {
-      "version": "1.1.2",
-      "note": "Khớp chính xác 100% vị trí từng ô trên mẫu PowerPoint Giao ban viện (Slide 2 tách 3 cột không tràn chữ, Slide 3 hàng tổng PT CC/CT/DV/TC, Slide 4 VLTL cột 3, Slide 5 DSA giữ nguyên dòng CC/CT, Slide 7 Biểu 06-CLS, Slide 9 hồ sơ chưa đóng theo khoa, Slide 10 điền đủ 22 khoa kể cả ô trống t=0 trên bảng 4 cột)"
+      "version": "1.2.0",
+      "note": "Tạo sẵn mẫu PowerPoint 9 slide giống bố cục Giao ban viện (nền trắng, sóng xanh bên phải, tiêu đề đỏ Times New Roman) khớp dữ liệu 100% không còn ô trống; tách Phẫu thuật theo từng chuyên khoa + Nội soi + DSA + Laser và gộp X-Quang/CT/MRI Biểu 06"
     }
   }
 }
