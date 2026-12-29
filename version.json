@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "portalUrl": "https://drxuan.io.vn/",
   "tools": {
     "TroLyHoSo": {
@@ -7,8 +7,8 @@
       "note": "Mở rộng toàn viện: Hội chẩn tải trực tiếp danh sách 851 NV toàn viện có lọc khoa, khớp tên thông minh và điền thẳng mã NV; Phòng mổ tự lấy khoa đang đăng nhập và gợi ý BS toàn viện; bỏ tên khoa gắn cứng ở Bìa BA & Tiền sử 360°"
     },
     "TroLyLamSang_6in1": {
-      "version": "1.0.9",
-      "note": "Rà soát & sửa triệt để lỗi Tổng kết BA & Ra viện (chống xung đột AJAX/Select2/Datepicker/Combogrid qua MAIN bridge, quét thuốc thực kê toàn đợt không ghi khống, phân loại 3 cấp độ PT/TTPT không dặn cắt chỉ sai, bỏ tờ trực đêm ngủ yên, giữ sinh hiệu & tiền sử vào viện, lọc XN bất thường chuẩn hoa/thường & khử lặp, đồng bộ hướng điều trị đa chuyên khoa theo thuốc & ngày hẹn). Đồng thời vá lỗi cảnh báo Diễn tiến ca trực, giới hạn phạm vi giờ chỉ định Khí dung/Test đường, sửa lỗi Pha thuốc, Truyền máu và lưu trạng thái Tự hạ popup."
+      "version": "1.0.10",
+      "note": "Sửa triệt để Diễn tiến ca trực qua ngày (01h/05h): lọc bỏ tờ test đường & khí dung khi quét diễn tiến, giữ nguyên định dạng inputmask ngày/giờ trên HIS, tránh cảnh báo sai thời gian nhập viện khi nhảy qua 00h, đồng bộ chờ AJAX hoàn tất + bảo vệ ngày/giờ PCS + hậu kiểm tự điền/lưu lại khi HIS rớt nội dung, xóa lặp tiêu đề Khám:. Đồng thời hoàn thiện Đồng bộ Cân nặng XML (bắt đúng cảnh báo cân nặng theo DOM, chờ AJAX modal xong mới điền từ Phiếu dinh dưỡng, không tự đóng modal quá sớm trước khi HIS lưu xong)."
     },
     "TroLyDieuDuong": {
       "version": "1.0.13",
