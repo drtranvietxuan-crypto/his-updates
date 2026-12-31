@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "portalUrl": "https://drxuan.io.vn/",
   "tools": {
     "TroLyHoSo": {
@@ -15,8 +15,8 @@
       "note": "Rút ngắn thời gian kiểm tra cập nhật tự động (mở popup 5 phút, chạy nền 30 phút); kèm đầy đủ 3 chốt nghiệp vụ ngày 23/12/2026 (đề xuất Hồi sức cấp cứu QĐ 53/QĐ-BV, giải phóng giường chuyển viện TRANG_THAI=4, tái cấp giường 0.5 ngày & cấm ghép mã T), tự tách cặp ghép kế thừa trùng giường và khóa cứng chỉ đọc HISReadOnlyGuard"
     },
     "TroLyKeHoachTongHop": {
-      "version": "1.3.5",
-      "note": "Hoàn thiện trình bày PowerPoint: Slide 2 tự co cỡ chữ ô Chạy thận nhân tạo (18pt/16pt) để nằm gọn 1 dòng không rớt số kể cả kỳ cuối tuần; Slide 9 tự gộp các trại cùng khoa (bỏ thẻ [Trại ...]), bổ sung tiêu đề cột Khoa bảng phải, đồng bộ cỡ chữ 22pt và căn giữa cột Số lượng; giữ nguyên 100% logic số liệu chuẩn của v1.3.4 (Chạy thận nhân tạo thực tế/tổng BN, VLTL ngoại trú theo số BN thực tế đến tập, 0% PII)"
+      "version": "1.4.1",
+      "note": "Giao diện mới dạng lưới Icon 2 công cụ: (1) Giao ban viện chạy ngầm bằng Service Worker — chuyển tab hay mở ứng dụng khác không bị ngắt, giữ nguyên 100% logic số liệu & xuất PowerPoint 12 slide thuần chỉ đọc 0% PII, thêm nút tách cửa sổ riêng; (2) Ký số đại diện Ban Giám đốc / Phòng KHTH (Nội trú & Ngoại trú) tự động chọn phiếu chưa ký, SmartCA, tự đóng popup PDF và tự bấm Xác nhận an toàn"
     }
   }
 }
