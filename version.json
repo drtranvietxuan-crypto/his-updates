@@ -3,8 +3,8 @@
   "portalUrl": "https://drxuan.io.vn/",
   "tools": {
     "TroLyHoSo": {
-      "version": "1.0.7",
-      "note": "Sửa lỗi Biên bản Hội chẩn không lưu/không in được khi điền tự động: cưỡng bức ghi mã NV vào 2 ô disabled (#hoichan_txt_ma_chutoa, #hoichan_txt_ma_thuky), khớp tuyệt đối từng từ + ưu tiên đúng userId đang đăng nhập để không chọn nhầm người trùng tên"
+      "version": "1.0.8",
+      "note": "Nâng cấp Soi thiếu ký số EMR (100% Chỉ đọc): hiển thị rõ tên Bác sĩ / Điều dưỡng cần đăng nhập để ký trên toàn bộ 10 nhóm phiếu (Tờ ĐT, CLS, Vỏ BA, Chăm sóc, Truyền dịch, Cam kết, Dinh dưỡng, Hội chẩn, TT50, Bảng kê 01/BV), đánh dấu tài khoản đang đăng nhập và thêm thanh bấm tên lọc nhanh."
     },
     "TroLyLamSang_6in1": {
       "version": "1.0.11",
