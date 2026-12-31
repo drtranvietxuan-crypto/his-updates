@@ -1,22 +1,22 @@
 {
-  "updatedAt": "2026-12-31",
-  "portalUrl": "https://drxuan.io.vn/",
-  "tools": {
-    "TroLyHoSo": {
-      "version": "1.0.6",
-      "note": "Mở rộng toàn viện: Hội chẩn tải trực tiếp danh sách 851 NV toàn viện có lọc khoa, khớp tên thông minh và điền thẳng mã NV; Phòng mổ tự lấy khoa đang đăng nhập và gợi ý BS toàn viện; bỏ tên khoa gắn cứng ở Bìa BA & Tiền sử 360°"
-    },
-    "TroLyLamSang_6in1": {
-      "version": "1.0.10",
-      "note": "Sửa triệt để Diễn tiến ca trực qua ngày (01h/05h): lọc bỏ tờ test đường & khí dung khi quét diễn tiến, giữ nguyên định dạng inputmask ngày/giờ trên HIS, tránh cảnh báo sai thời gian nhập viện khi nhảy qua 00h, đồng bộ chờ AJAX hoàn tất + bảo vệ ngày/giờ PCS + hậu kiểm tự điền/lưu lại khi HIS rớt nội dung, xóa lặp tiêu đề Khám:. Đồng thời hoàn thiện Đồng bộ Cân nặng XML (bắt đúng cảnh báo cân nặng theo DOM, chờ AJAX modal xong mới điền từ Phiếu dinh dưỡng, không tự đóng modal quá sớm trước khi HIS lưu xong)."
-    },
-    "TroLyDieuDuong": {
-      "version": "1.0.13",
-      "note": "Rút ngắn thời gian kiểm tra cập nhật tự động (mở popup 5 phút, chạy nền 30 phút); kèm đầy đủ 3 chốt nghiệp vụ ngày 23/12/2026 (đề xuất Hồi sức cấp cứu QĐ 53/QĐ-BV, giải phóng giường chuyển viện TRANG_THAI=4, tái cấp giường 0.5 ngày & cấm ghép mã T), tự tách cặp ghép kế thừa trùng giường và khóa cứng chỉ đọc HISReadOnlyGuard"
-    },
-    "TroLyKeHoachTongHop": {
-      "version": "1.4.1",
-      "note": "Giao diện mới dạng lưới Icon 2 công cụ: (1) Giao ban viện chạy ngầm bằng Service Worker — chuyển tab hay mở ứng dụng khác không bị ngắt, giữ nguyên 100% logic số liệu & xuất PowerPoint 12 slide thuần chỉ đọc 0% PII, thêm nút tách cửa sổ riêng; (2) Ký số đại diện Ban Giám đốc / Phòng KHTH (Nội trú & Ngoại trú) tự động chọn phiếu chưa ký, SmartCA, tự đóng popup PDF và tự bấm Xác nhận an toàn"
-    }
-  }
+    "updatedAt":  "2026-12-31",
+    "portalUrl":  "https://drxuan.io.vn/",
+    "tools":  {
+                  "TroLyHoSo":  {
+                                    "version":  "1.0.7",
+                                    "note":  "Sửa lỗi Biên bản Hội chẩn không lưu/không in được khi điền tự động: cưỡng bức ghi mã NV vào 2 ô disabled (#hoichan_txt_ma_chutoa, #hoichan_txt_ma_thuky), khớp tuyệt đối từng từ + ưu tiên đúng userId đang đăng nhập để không chọn nhầm người trùng tên"
+                                },
+                  "TroLyLamSang_6in1":  {
+                                            "version":  "1.0.10",
+                                            "note":  "Sửa triệt để Diễn tiến ca trực qua ngày (01h/05h): lọc bỏ tờ test đường \u0026 khí dung khi quét diễn tiến, giữ nguyên định dạng inputmask ngày/giờ trên HIS, tránh cảnh báo sai thời gian nhập viện khi nhảy qua 00h, đồng bộ chờ AJAX hoàn tất + bảo vệ ngày/giờ PCS + hậu kiểm tự điền/lưu lại khi HIS rớt nội dung, xóa lặp tiêu đề Khám:. Đồng thời hoàn thiện Đồng bộ Cân nặng XML (bắt đúng cảnh báo cân nặng theo DOM, chờ AJAX modal xong mới điền từ Phiếu dinh dưỡng, không tự đóng modal quá sớm trước khi HIS lưu xong)."
+                                        },
+                  "TroLyDieuDuong":  {
+                                         "version":  "1.0.13",
+                                         "note":  "Rút ngắn thời gian kiểm tra cập nhật tự động (mở popup 5 phút, chạy nền 30 phút); kèm đầy đủ 3 chốt nghiệp vụ ngày 23/12/2026 (đề xuất Hồi sức cấp cứu QĐ 53/QĐ-BV, giải phóng giường chuyển viện TRANG_THAI=4, tái cấp giường 0.5 ngày \u0026 cấm ghép mã T), tự tách cặp ghép kế thừa trùng giường và khóa cứng chỉ đọc HISReadOnlyGuard"
+                                     },
+                  "TroLyKeHoachTongHop":  {
+                                              "version":  "1.4.1",
+                                              "note":  "Giao diện mới dạng lưới Icon 2 công cụ: (1) Giao ban viện chạy ngầm bằng Service Worker — chuyển tab hay mở ứng dụng khác không bị ngắt, giữ nguyên 100% logic số liệu \u0026 xuất PowerPoint 12 slide thuần chỉ đọc 0% PII, thêm nút tách cửa sổ riêng; (2) Ký số đại diện Ban Giám đốc / Phòng KHTH (Nội trú \u0026 Ngoại trú) tự động chọn phiếu chưa ký, SmartCA, tự đóng popup PDF và tự bấm Xác nhận an toàn"
+                                          }
+              }
 }
