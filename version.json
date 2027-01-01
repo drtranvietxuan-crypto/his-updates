@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "portalUrl": "https://drxuan.io.vn/",
   "tools": {
     "TroLyHoSo": {
@@ -11,8 +11,8 @@
       "note": "Vá triệt để lỗi Khí dung & Test đường bị dừng ở bước Lưu TĐT (tương thích hành vi VNPT HIS tự chuyển sang trạng thái sửa sau khi lưu Chỉ định DVKT mà vẫn khóa cứng mã tờ mới tạo chống ghi đè tờ cũ, chờ AJAX hoàn tất, bảo vệ ngày/giờ PCS, chỉ ghi mốc chống trùng giờ sau khi phiếu thành công). Đồng thời chuẩn hóa mẫu in Phiếu Truyền Máu khớp 100% mẫu gốc VNPT HIS (đủ khoảng trống ký & dòng họ tên cho Người làm xét nghiệm, tự quét chẩn đoán xác định, bỏ tên BS gán cứng)."
     },
     "TroLyDieuDuong": {
-      "version": "1.0.13",
-      "note": "Rút ngắn thời gian kiểm tra cập nhật tự động (mở popup 5 phút, chạy nền 30 phút); kèm đầy đủ 3 chốt nghiệp vụ ngày 23/12/2026 (đề xuất Hồi sức cấp cứu QĐ 53/QĐ-BV, giải phóng giường chuyển viện TRANG_THAI=4, tái cấp giường 0.5 ngày & cấm ghép mã T), tự tách cặp ghép kế thừa trùng giường và khóa cứng chỉ đọc HISReadOnlyGuard"
+      "version": "1.0.14",
+      "note": "Chống sót 0.5 ngày chuyển khoa (cấp bù cả khi dưới 4 giờ, tự rút +01 phút sau 22:31, kẹp giờ rời khoa cũ, ưu tiên ghép tròn 0.5+0.5 vào mã H nửa ngày và báo sót ngày hôm trước); bổ sung nút 1-click Đổi Thu phí → BHYT giữ giờ gốc theo phương án 4 tầng cho BN nộp thẻ trễ"
     },
     "TroLyKeHoachTongHop": {
       "version": "1.4.1",
