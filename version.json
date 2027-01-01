@@ -11,8 +11,8 @@
       "note": "Vá triệt để lỗi Khí dung & Test đường bị dừng ở bước Lưu TĐT (tương thích hành vi VNPT HIS tự chuyển sang trạng thái sửa sau khi lưu Chỉ định DVKT mà vẫn khóa cứng mã tờ mới tạo chống ghi đè tờ cũ, chờ AJAX hoàn tất, bảo vệ ngày/giờ PCS, chỉ ghi mốc chống trùng giờ sau khi phiếu thành công). Đồng thời chuẩn hóa mẫu in Phiếu Truyền Máu khớp 100% mẫu gốc VNPT HIS (đủ khoảng trống ký & dòng họ tên cho Người làm xét nghiệm, tự quét chẩn đoán xác định, bỏ tên BS gán cứng)."
     },
     "TroLyDieuDuong": {
-      "version": "1.0.14",
-      "note": "Chống sót 0.5 ngày chuyển khoa (cấp bù cả khi dưới 4 giờ, tự rút +01 phút sau 22:31, kẹp giờ rời khoa cũ, ưu tiên ghép tròn 0.5+0.5 vào mã H nửa ngày và báo sót ngày hôm trước); bổ sung nút 1-click Đổi Thu phí → BHYT giữ giờ gốc theo phương án 4 tầng cho BN nộp thẻ trễ"
+      "version": "1.0.15",
+      "note": "Ra mắt Tab 2 Thủ thuật TTPT toàn viện (37 mẫu chuẩn sẵn có + Học mẫu tự động ẩn danh từ HIS + Quản lý Kho mẫu riêng): tự thêm Ekip nội trú (1 người chính + Phụ 1 tùy chọn gõ tìm không dấu toàn viện), lọc đúng Trại hiện tại & Đúng ngày chỉ định, tự né trùng giờ xuất toán BHYT 3 chiều (Người chính + Phụ 1 + Bệnh nhân trên đủ 4 nguồn DVKT Điện tim/Siêu âm/TTPT/XN giường) và hỗ trợ Ký số SmartCA hàng loạt"
     },
     "TroLyKeHoachTongHop": {
       "version": "1.4.1",
